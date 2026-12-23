@@ -1,16 +1,19 @@
 plugins {
     alias(libs.plugins.androidApplication)
-    alias(libs.plugins.jetbrainsKotlinAndroid)
     alias(libs.plugins.compose.compiler)
 }
 
 android {
     namespace = "id.co.egifcb.peklatour.peklatour"
-    compileSdk = 36
+    compileSdk {
+        version = release(37) {
+            minorApiLevel = 2
+        }
+    }
 
     defaultConfig {
         applicationId = "id.co.egifcb.peklatour.peklatour"
-        minSdk = 21
+        minSdk = 24
         targetSdk = 36
         versionCode = 6
         versionName = "2.1.0"
@@ -26,6 +29,7 @@ android {
     buildTypes {
         release {
             isMinifyEnabled = true
+            isShrinkResources = true
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
@@ -33,11 +37,8 @@ android {
         }
     }
     compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_1_8
-        targetCompatibility = JavaVersion.VERSION_1_8
-    }
-    kotlinOptions {
-        jvmTarget = "1.8"
+        sourceCompatibility = JavaVersion.VERSION_11
+        targetCompatibility = JavaVersion.VERSION_11
     }
     packaging {
         resources {
@@ -82,4 +83,5 @@ dependencies {
     implementation(libs.koin.androidx.compose)
     // Coil
     implementation(libs.coil.compose)
+    implementation(libs.coil.network.okhttp)
 }

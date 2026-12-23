@@ -1,19 +1,20 @@
 [versions]
-agp = "8.9.3"
-coilCompose = "2.7.0"
-koinBom = "4.1.0"
-kotlin = "2.2.10"
+agp = "9.5.3"
+coilCompose = "3.7.0"
+koinBom = "4.2.2"
+kotlin = "2.5.0"
 retrofit = "3.0.0"
-okhttpBom = "5.1.0"
-composeBom = "2025.08.01"
-activityCompose = "1.10.1"
-lifecycleRuntimeKtx = "2.9.3"
-navigationCompose = "2.9.3"
-qrgenAndroid = "2.5.0"
+okhttpBom = "5.5.1"
+composeBom = "2026.12.00"
+activityCompose = "1.13.1"
+lifecycleRuntimeKtx = "2.11.1"
+navigationCompose = "2.10.2"
+qrgenAndroid = "3.0.1"
 
 [libraries]
 androidx-navigation-compose = { module = "androidx.navigation:navigation-compose", version.ref = "navigationCompose" }
-coil-compose = { module = "io.coil-kt:coil-compose", version.ref = "coilCompose" }
+coil-compose = { module = "io.coil-kt.coil3:coil-compose", version.ref = "coilCompose" }
+coil-network-okhttp = { module = "io.coil-kt.coil3:coil-network-okhttp", version.ref = "coilCompose" }
 koin-bom = { module = "io.insert-koin:koin-bom", version.ref = "koinBom" }
 koin-core-coroutines = { module = "io.insert-koin:koin-core-coroutines" }
 koin-android = { module = "io.insert-koin:koin-android" }
@@ -36,5 +37,4 @@ qrgen-android = { module = "com.github.kenglxn.QRGen:android", version.ref = "qr
 
 [plugins]
 androidApplication = { id = "com.android.application", version.ref = "agp" }
-jetbrainsKotlinAndroid = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }
 compose-compiler = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
