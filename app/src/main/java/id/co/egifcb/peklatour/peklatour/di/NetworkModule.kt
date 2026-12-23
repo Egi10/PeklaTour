@@ -59,5 +59,5 @@ fun configTourService(retrofit: Retrofit): TourService {
 
 private object NetworkModule {
     const val BASE_URL = "https://script.google.com/macros/s"
-    const val DEPLOYMENT_ID = "AKfycbwV7BEjPNeEZmJcofUPcPUV-_CRLgq4TR89W_ftKjvVSRdEkh_1qBtwnQaOvgJ3BqJTdg"
+    const val DEPLOYMENT_ID = "AKfycbxV3c9GXJTLorkvTFPQEtWd64CugGCkHfVrP7fYi721gicxwbvq4BlbUoVHTx4bwG8NOQ"
 }
