@@ -25,7 +25,7 @@ import id.co.egifcb.peklatour.peklatour.data.repository.tour.model.DestinationFa
 import id.co.egifcb.peklatour.peklatour.data.repository.tour.model.Promo
 import id.co.egifcb.peklatour.peklatour.data.repository.tour.model.TourType
 import id.co.egifcb.peklatour.peklatour.ui.component.PeklaTourCard
-import id.co.egifcb.peklatour.peklatour.ui.theme.PeklaTourTheme
+import id.co.egifcb.peklatour.peklatour.core.designsystem.theme.CanopyTheme
 
 @Composable
 fun HomeScreen(
@@ -159,7 +159,7 @@ private fun TextHeader(
     ) {
         Text(
             text = text,
-            style = PeklaTourTheme.typography.title,
+            style = CanopyTheme.typography.titleMd,
             fontSize = 18.sp,
             color = Color.Black,
             modifier = Modifier
@@ -204,7 +204,7 @@ private fun ListItemTourType(
 
             Text(
                 text = typeOfTravel.uppercase(),
-                style = PeklaTourTheme.typography.body,
+                style = CanopyTheme.typography.bodyMd,
                 fontSize = 20.sp,
                 color = Color.White,
                 modifier = Modifier
@@ -250,14 +250,14 @@ fun ListItemDestinationFavorite(
             ) {
                 Text(
                     text = placeName,
-                    style = PeklaTourTheme.typography.body,
+                    style = CanopyTheme.typography.bodyMd,
                     fontSize = 16.sp,
                     color = Color.White
                 )
 
                 Text(
                     text = lengthOfJourney,
-                    style = PeklaTourTheme.typography.caption,
+                    style = CanopyTheme.typography.bodyMd,
                     color = Color.White,
                     fontSize = 12.sp
                 )

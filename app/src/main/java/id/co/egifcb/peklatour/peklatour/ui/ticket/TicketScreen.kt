@@ -5,7 +5,6 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.material.Divider
-import androidx.compose.material.MaterialTheme
 import androidx.compose.material.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -20,7 +19,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import id.co.egifcb.peklatour.peklatour.R
 import id.co.egifcb.peklatour.peklatour.ui.component.utils.TicketShape
-import id.co.egifcb.peklatour.peklatour.ui.theme.PeklaTourTheme
+import id.co.egifcb.peklatour.peklatour.core.designsystem.theme.CanopyTheme
 import id.co.egifcb.peklatour.peklatour.until.formatRupiah
 import net.glxn.qrgen.android.QRCode
 
@@ -45,7 +44,7 @@ fun TicketScreen(
                     shape = TicketShape(24f)
                 )
                 .background(
-                    color = MaterialTheme.colors.primary
+                    color = CanopyTheme.colors.primary
                 )
                 .padding(
                     all = 24.dp
@@ -86,7 +85,7 @@ fun TicketScreen(
         ) {
             Text(
                 text = destinationTour,
-                style = PeklaTourTheme.typography.title,
+                style = CanopyTheme.typography.titleMd,
                 fontSize = 18.sp
             )
 
@@ -164,7 +163,7 @@ fun DoubleText(
     ) {
         Text(
             text = title,
-            style = PeklaTourTheme.typography.caption,
+            style = CanopyTheme.typography.bodyMd,
             fontSize = 16.sp,
             color = colorTitle,
             textAlign = TextAlign.Center
@@ -172,7 +171,7 @@ fun DoubleText(
 
         Text(
             text = subTitle,
-            style = PeklaTourTheme.typography.caption,
+            style = CanopyTheme.typography.bodyMd,
             fontSize = 16.sp,
             color = colorSubTitle
         )
@@ -182,7 +181,7 @@ fun DoubleText(
 @Preview
 @Composable
 fun TicketScreenPreview() {
-    PeklaTourTheme {
+    CanopyTheme {
         TicketScreen(
             noOrder = "27",
             tourFee = "100000",

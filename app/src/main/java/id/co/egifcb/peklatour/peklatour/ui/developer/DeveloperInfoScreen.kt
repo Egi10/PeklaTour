@@ -13,7 +13,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil3.compose.AsyncImage
 import id.co.egifcb.peklatour.peklatour.R
-import id.co.egifcb.peklatour.peklatour.ui.theme.PeklaTourTheme
+import id.co.egifcb.peklatour.peklatour.core.designsystem.theme.CanopyTheme
 
 @Composable
 fun DeveloperInfoScreen(
@@ -48,13 +48,13 @@ fun DeveloperInfoScreen(
         
         Text(
             text = "Julsapargi Nursam",
-            style = PeklaTourTheme.typography.title,
+            style = CanopyTheme.typography.titleMd,
             fontSize = 16.sp
         )
 
         Text(
             text = "egifcb@gmail.com",
-            style = PeklaTourTheme.typography.caption
+            style = CanopyTheme.typography.bodyMd
         )
     }
 }

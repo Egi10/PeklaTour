@@ -2,6 +2,7 @@ package id.co.egifcb.peklatour.peklatour
 
 import android.content.Context
 import android.net.Uri
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -9,7 +10,6 @@ import androidx.compose.material.BottomNavigation
 import androidx.compose.material.BottomNavigationItem
 import androidx.compose.material.Icon
 import androidx.compose.material.IconButton
-import androidx.compose.material.MaterialTheme
 import androidx.compose.material.Scaffold
 import androidx.compose.material.Text
 import androidx.compose.material.TopAppBar
@@ -47,8 +47,7 @@ import id.co.egifcb.peklatour.peklatour.ui.listtour.details.DetailsRoute
 import id.co.egifcb.peklatour.peklatour.ui.order.OrderRoute
 import id.co.egifcb.peklatour.peklatour.ui.profile.ProfileRoute
 import id.co.egifcb.peklatour.peklatour.ui.splashscreen.SplashRoute
-import id.co.egifcb.peklatour.peklatour.ui.theme.PeklaTourTheme
-import id.co.egifcb.peklatour.peklatour.ui.theme.black60
+import id.co.egifcb.peklatour.peklatour.core.designsystem.theme.CanopyTheme
 import id.co.egifcb.peklatour.peklatour.ui.ticket.TicketRoute
 
 @Composable
@@ -59,6 +58,10 @@ fun PeklaTourApp(
     val currentRoute = currentRoute(navHostController)
 
     Scaffold(
+        modifier = modifier,
+        backgroundColor = CanopyTheme.colors.background,
+        contentColor = CanopyTheme.colors.onBackground,
+        contentWindowInsets = WindowInsets(0, 0, 0, 0),
         topBar = {
             if (routeBottomBar.contains(currentRoute)) {
                 TopBar(
@@ -85,7 +88,6 @@ fun PeklaTourApp(
                 )
             }
         },
-        modifier = modifier,
         content = {
             NavHost(
                 navController = navHostController,
@@ -311,8 +313,8 @@ fun TopBar(
 
         Text(
             text = title.uppercase(),
-            style = PeklaTourTheme.typography.title,
-            color = MaterialTheme.colors.primary,
+            style = CanopyTheme.typography.titleMd,
+            color = CanopyTheme.colors.primary,
             textAlign = TextAlign.Center,
             fontSize = 18.sp,
             modifier = Modifier
@@ -333,7 +335,7 @@ fun TopBarContent(
         title = {
             Text(
                 text = title,
-                style = PeklaTourTheme.typography.title,
+                style = CanopyTheme.typography.titleMd,
                 color = Color.White,
                 fontSize = 18.sp,
                 modifier = Modifier
@@ -345,7 +347,7 @@ fun TopBarContent(
                 Icon(Icons.AutoMirrored.Filled.ArrowBack, null)
             }
         },
-        backgroundColor = MaterialTheme.colors.primary
+        backgroundColor = CanopyTheme.colors.primary
     )
 }
 
@@ -393,7 +395,7 @@ private fun BottomBar(
                     label = {
                         Text(
                             text = item.title,
-                            style = PeklaTourTheme.typography.caption,
+                            style = CanopyTheme.typography.bodyMd,
                             fontSize = 11.sp
                         )
                     },
@@ -408,8 +410,8 @@ private fun BottomBar(
                             launchSingleTop = true
                         }
                     },
-                    selectedContentColor = MaterialTheme.colors.primary,
-                    unselectedContentColor = black60
+                    selectedContentColor = CanopyTheme.colors.primary,
+                    unselectedContentColor = CanopyTheme.colors.onSurfaceVariant
                 )
             }
         }

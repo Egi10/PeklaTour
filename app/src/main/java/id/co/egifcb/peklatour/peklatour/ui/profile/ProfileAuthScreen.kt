@@ -8,7 +8,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import id.co.egifcb.peklatour.peklatour.R
 import id.co.egifcb.peklatour.peklatour.ui.component.PeklaTourButton
-import id.co.egifcb.peklatour.peklatour.ui.theme.PeklaTourTheme
+import id.co.egifcb.peklatour.peklatour.core.designsystem.theme.CanopyTheme
 
 @Composable
 fun ProfileAuthScreen(
@@ -25,7 +25,7 @@ fun ProfileAuthScreen(
     ) {
         Text(
             text = stringResource(id = R.string.message_login),
-            style = PeklaTourTheme.typography.caption
+            style = CanopyTheme.typography.bodyMd
         )
 
         Spacer(

@@ -15,7 +15,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import id.co.egifcb.peklatour.peklatour.ui.component.PeklaTourCard
-import id.co.egifcb.peklatour.peklatour.ui.theme.PeklaTourTheme
+import id.co.egifcb.peklatour.peklatour.core.designsystem.theme.CanopyTheme
 import id.co.egifcb.peklatour.peklatour.R
 
 @Composable
@@ -114,13 +114,13 @@ private fun IconDoubleText(
             Text(
                 text = title,
                 color = Color.Black,
-                style = PeklaTourTheme.typography.title,
+                style = CanopyTheme.typography.titleMd,
                 fontSize = 18.sp
             )
 
             Text(
                 text = subTitle,
-                style = PeklaTourTheme.typography.caption
+                style = CanopyTheme.typography.bodyMd
             )
         }
     }
@@ -129,7 +129,7 @@ private fun IconDoubleText(
 @Preview()
 @Composable
 private fun ProfileScreenPreview() {
-    PeklaTourTheme {
+    CanopyTheme {
         ProfileScreen(
             name = "Egi",
             email = "egi10",

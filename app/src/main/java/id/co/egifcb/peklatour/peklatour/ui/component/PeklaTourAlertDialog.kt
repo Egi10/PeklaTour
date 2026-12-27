@@ -10,7 +10,7 @@ import androidx.compose.material.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import id.co.egifcb.peklatour.peklatour.ui.theme.PeklaTourTheme
+import id.co.egifcb.peklatour.peklatour.core.designsystem.theme.CanopyTheme
 
 @Composable
 fun PeklaTourAlertDialog(
@@ -31,7 +31,7 @@ fun PeklaTourAlertDialog(
     }, text = {
         Text(
             text = text,
-            style = PeklaTourTheme.typography.caption
+            style = CanopyTheme.typography.bodyMd
         )
     })
 }

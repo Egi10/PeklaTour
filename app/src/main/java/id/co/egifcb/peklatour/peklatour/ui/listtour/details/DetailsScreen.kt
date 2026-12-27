@@ -6,7 +6,6 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.MaterialTheme
 import androidx.compose.material.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -27,8 +26,7 @@ import coil3.compose.AsyncImage
 import id.co.egifcb.peklatour.peklatour.R
 import id.co.egifcb.peklatour.peklatour.data.repository.tour.model.TourList
 import id.co.egifcb.peklatour.peklatour.ui.component.PeklaTourButton
-import id.co.egifcb.peklatour.peklatour.ui.theme.PeklaTourTheme
-import id.co.egifcb.peklatour.peklatour.ui.theme.grey
+import id.co.egifcb.peklatour.peklatour.core.designsystem.theme.CanopyTheme
 import id.co.egifcb.peklatour.peklatour.until.formatRupiah
 
 @Composable
@@ -68,7 +66,7 @@ fun DetailsScreen(
 
             Text(
                 text = tourList.placeName,
-                style = PeklaTourTheme.typography.caption,
+                style = CanopyTheme.typography.bodyMd,
                 fontSize = 18.sp
             )
 
@@ -129,7 +127,7 @@ private fun GuestsBox(
         modifier = modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(8.dp))
-            .background(grey)
+            .background(CanopyTheme.colors.outlineVariant)
     ) {
         Row(
             modifier = Modifier
@@ -148,7 +146,7 @@ private fun GuestsBox(
             ) {
                 Text(
                     text = stringResource(id = R.string.guests),
-                    style = PeklaTourTheme.typography.title
+                    style = CanopyTheme.typography.titleMd
                 )
 
                 Text(
@@ -157,7 +155,7 @@ private fun GuestsBox(
                         minimumPax.toString(),
                         maximumPax.toString()
                     ),
-                    style = PeklaTourTheme.typography.caption
+                    style = CanopyTheme.typography.bodyMd
                 )
             }
 
@@ -165,7 +163,7 @@ private fun GuestsBox(
                 text = buildAnnotatedString {
                     withStyle(
                         style = SpanStyle(
-                            color = MaterialTheme.colors.primary,
+                            color = CanopyTheme.colors.primary,
                             fontSize = 18.sp,
                             fontWeight = FontWeight.Medium
                         )
@@ -180,7 +178,7 @@ private fun GuestsBox(
                         append(stringResource(R.string.day))
                     }
                 },
-                style = PeklaTourTheme.typography.caption
+                style = CanopyTheme.typography.bodyMd
             )
         }
     }
@@ -198,7 +196,7 @@ fun InfoText(
     ) {
         Text(
             text = title,
-            style = PeklaTourTheme.typography.title,
+            style = CanopyTheme.typography.titleMd,
             fontSize = 16.sp
         )
 
@@ -213,7 +211,7 @@ fun InfoText(
             text = detail.ifEmpty {
                 "-"
             },
-            style = PeklaTourTheme.typography.caption,
+            style = CanopyTheme.typography.bodyMd,
         )
     }
 }
@@ -224,7 +222,7 @@ fun InfoText(
 )
 @Composable
 private fun DetailsScreenPreview() {
-    PeklaTourTheme {
+    CanopyTheme {
         DetailsScreen(
             tourList = TourList(
                 detail = "In publishing and graphic design, Lorem ipsum is a placeholder text " +

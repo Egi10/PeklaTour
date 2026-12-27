@@ -11,7 +11,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.tooling.preview.Preview
-import id.co.egifcb.peklatour.peklatour.ui.theme.PeklaTourTheme
+import id.co.egifcb.peklatour.peklatour.core.designsystem.theme.CanopyTheme
 
 @Composable
 fun PeklaTourTextField(
@@ -33,7 +33,7 @@ fun PeklaTourTextField(
         label = {
             Text(
                 text = label,
-                style = PeklaTourTheme.typography.caption
+                style = CanopyTheme.typography.bodyMd
             )
         },
         colors = TextFieldDefaults.textFieldColors(
@@ -64,7 +64,7 @@ fun PeklaTourTextField(
         } else {
             PasswordVisualTransformation()
         },
-        textStyle = PeklaTourTheme.typography.caption
+        textStyle = CanopyTheme.typography.bodyMd
     )
 }
 
@@ -73,7 +73,7 @@ fun PeklaTourTextField(
 )
 @Composable
 fun PeklaTourTextFieldPreview() {
-    PeklaTourTheme {
+    CanopyTheme {
         PeklaTourTextField(
             value = "Leo",
             onValueChange = {},

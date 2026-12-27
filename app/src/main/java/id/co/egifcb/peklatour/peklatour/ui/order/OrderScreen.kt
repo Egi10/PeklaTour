@@ -6,7 +6,6 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.MaterialTheme
 import androidx.compose.material.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -20,7 +19,7 @@ import androidx.compose.ui.unit.sp
 import id.co.egifcb.peklatour.peklatour.R
 import id.co.egifcb.peklatour.peklatour.data.repository.tour.model.Order
 import id.co.egifcb.peklatour.peklatour.ui.component.PeklaTourCard
-import id.co.egifcb.peklatour.peklatour.ui.theme.PeklaTourTheme
+import id.co.egifcb.peklatour.peklatour.core.designsystem.theme.CanopyTheme
 import id.co.egifcb.peklatour.peklatour.until.formatRupiah
 
 @Composable
@@ -97,21 +96,21 @@ private fun ItemOrder(
             ) {
                 Text(
                     text = stringResource(id = R.string.no_pesanan, no),
-                    style = PeklaTourTheme.typography.caption,
+                    style = CanopyTheme.typography.bodyMd,
                     modifier = Modifier
                         .weight(1f)
                 )
 
                 Text(
                     text = tourFee.toString().formatRupiah() ?: "",
-                    style = PeklaTourTheme.typography.title,
+                    style = CanopyTheme.typography.titleMd,
                     fontSize = 16.sp
                 )
             }
 
             Text(
                 text = destinationTour,
-                style = PeklaTourTheme.typography.title,
+                style = CanopyTheme.typography.titleMd,
                 fontSize = 18.sp,
                 color = Color.Black
             )
@@ -134,7 +133,7 @@ private fun ItemOrder(
 fun BoxText(
     text: String,
     modifier: Modifier = Modifier,
-    color: Color = MaterialTheme.colors.primary,
+    color: Color = CanopyTheme.colors.primary,
 ) {
     Box(
         modifier = modifier
@@ -145,7 +144,7 @@ fun BoxText(
     ) {
         Text(
             text = text,
-            style = PeklaTourTheme.typography.caption,
+            style = CanopyTheme.typography.bodyMd,
             fontSize = 12.sp,
             color = Color.White,
             modifier = Modifier
@@ -162,7 +161,7 @@ fun BoxText(
 @Preview
 @Composable
 private fun OrderScreenPreview() {
-    PeklaTourTheme {
+    CanopyTheme {
         OrderScreen(
             order = listOf(),
             orderOnClick = {},

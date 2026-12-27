@@ -12,7 +12,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import id.co.egifcb.peklatour.peklatour.ui.theme.PeklaTourTheme
+import id.co.egifcb.peklatour.peklatour.core.designsystem.theme.CanopyTheme
 import id.co.egifcb.peklatour.peklatour.R
 
 @Composable
@@ -45,7 +45,7 @@ fun PeklaTourEmpty(
 
         Text(
             text = title,
-            style = PeklaTourTheme.typography.body,
+            style = CanopyTheme.typography.bodyMd,
             fontSize = 16.sp,
             modifier = Modifier
                 .fillMaxWidth(),
@@ -59,7 +59,7 @@ fun PeklaTourEmpty(
 )
 @Composable
 private fun EmptyPreview() {
-    PeklaTourTheme {
+    CanopyTheme {
         PeklaTourEmpty(
             imageId = R.drawable.ic_caravan,
             title = stringResource(id = R.string.maaf_data_tour_masih_kosong)

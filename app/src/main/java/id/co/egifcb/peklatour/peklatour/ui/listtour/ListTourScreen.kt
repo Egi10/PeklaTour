@@ -18,7 +18,7 @@ import coil3.compose.AsyncImage
 import id.co.egifcb.peklatour.peklatour.R
 import id.co.egifcb.peklatour.peklatour.data.repository.tour.model.TourList
 import id.co.egifcb.peklatour.peklatour.ui.component.PeklaTourCard
-import id.co.egifcb.peklatour.peklatour.ui.theme.PeklaTourTheme
+import id.co.egifcb.peklatour.peklatour.core.designsystem.theme.CanopyTheme
 
 @Composable
 fun ListTourScreen(
@@ -86,7 +86,7 @@ private fun ListTourItem(
 
             Text(
                 text = placeName,
-                style = PeklaTourTheme.typography.body,
+                style = CanopyTheme.typography.bodyMd,
                 fontSize = 16.sp,
                 modifier = Modifier
                     .fillMaxWidth()

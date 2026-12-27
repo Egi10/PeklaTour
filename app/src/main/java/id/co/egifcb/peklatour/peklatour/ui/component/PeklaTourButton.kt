@@ -12,7 +12,7 @@ import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import id.co.egifcb.peklatour.peklatour.ui.theme.PeklaTourTheme
+import id.co.egifcb.peklatour.peklatour.core.designsystem.theme.CanopyTheme
 
 @Composable
 fun PeklaTourButton(
@@ -21,12 +21,12 @@ fun PeklaTourButton(
     modifier: Modifier = Modifier,
     loading: Boolean = false,
     enabled: Boolean = true,
-    shape: Shape = MaterialTheme.shapes.small,
+    shape: Shape = CanopyTheme.shapes.sm,
 ) {
     Button(
         onClick = onClick,
         colors = ButtonDefaults.buttonColors(
-            backgroundColor = MaterialTheme.colors.primary
+            backgroundColor = CanopyTheme.colors.primary
         ),
         modifier = modifier
             .fillMaxWidth(),
@@ -45,7 +45,7 @@ fun PeklaTourButton(
                     text = text,
                     color = Color.White,
                     fontSize = 14.sp,
-                    style = PeklaTourTheme.typography.body
+                    style = CanopyTheme.typography.labelLg
                 )
             }
         }
@@ -55,7 +55,7 @@ fun PeklaTourButton(
 @Preview
 @Composable
 private fun PeklaTourButtonPreview() {
-    PeklaTourTheme {
+    CanopyTheme {
         Column {
             PeklaTourButton(
                 text = "Masuk",

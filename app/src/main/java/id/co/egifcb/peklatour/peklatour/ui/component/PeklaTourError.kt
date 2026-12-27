@@ -14,7 +14,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import id.co.egifcb.peklatour.peklatour.R
-import id.co.egifcb.peklatour.peklatour.ui.theme.PeklaTourTheme
+import id.co.egifcb.peklatour.peklatour.core.designsystem.theme.CanopyTheme
 
 @Composable
 fun PeklaTourError(
@@ -33,7 +33,7 @@ fun PeklaTourError(
     ) {
         Text(
             text = "Oops!",
-            style = PeklaTourTheme.typography.title,
+            style = CanopyTheme.typography.titleMd,
             fontSize = 18.sp
         )
 
@@ -46,7 +46,7 @@ fun PeklaTourError(
 
         Text(
             text = message,
-            style = PeklaTourTheme.typography.caption,
+            style = CanopyTheme.typography.bodyMd,
             modifier = Modifier
                 .fillMaxWidth(),
             textAlign = TextAlign.Center
@@ -67,7 +67,7 @@ fun PeklaTourError(
             content = {
                 Text(
                     text = stringResource(R.string.retry),
-                    style = PeklaTourTheme.typography.body
+                    style = CanopyTheme.typography.labelLg
                 )
             }
         )
@@ -79,7 +79,7 @@ fun PeklaTourError(
 )
 @Composable
 fun PeklaTourErrorPreview() {
-    PeklaTourTheme {
+    CanopyTheme {
         PeklaTourError(
             message = "Error Message",
             onClick = {}

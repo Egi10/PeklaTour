@@ -11,7 +11,7 @@ import androidx.compose.ui.unit.dp
 import id.co.egifcb.peklatour.peklatour.R
 import id.co.egifcb.peklatour.peklatour.ui.component.PeklaTourButton
 import id.co.egifcb.peklatour.peklatour.ui.component.PeklaTourTextField
-import id.co.egifcb.peklatour.peklatour.ui.theme.PeklaTourTheme
+import id.co.egifcb.peklatour.peklatour.core.designsystem.theme.CanopyTheme
 
 @Composable
 fun RegisterScreen(
@@ -77,7 +77,7 @@ fun RegisterScreen(
 )
 @Composable
 fun RegisterScreenPreview() {
-    PeklaTourTheme {
+    CanopyTheme {
         RegisterScreen(
             name = "",
             onNameChange = {},
