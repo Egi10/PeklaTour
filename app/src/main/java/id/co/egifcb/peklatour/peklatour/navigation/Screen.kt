@@ -3,17 +3,12 @@ package id.co.egifcb.peklatour.peklatour.navigation
 import android.net.Uri
 
 sealed class Screen(val route: String) {
-    object Splash : Screen("splash")
-    object Home : Screen("home")
-    object Favorite : Screen("favorite")
-    object Order : Screen("order")
-    object Profile : Screen("profile")
-    object Login : Screen("login")
-    object Register : Screen("register")
+    data object Splash : Screen("splash")
+    data object Home : Screen("home")
+    data object Favorite : Screen("favorite")
+    data object About : Screen("about")
 
-    object DetailOrder : Screen("detail/{order}")
-
-    object ListTour : Screen("listTour/{categoryId}?label={categoryLabel}") {
+    data object ListTour : Screen("listTour/{categoryId}?label={categoryLabel}") {
         const val ARG_CATEGORY_ID = "categoryId"
         const val ARG_CATEGORY_LABEL = "categoryLabel"
 
@@ -21,12 +16,10 @@ sealed class Screen(val route: String) {
             "listTour/${Uri.encode(categoryId)}?label=${Uri.encode(categoryLabel)}"
     }
 
-    object DetailsListTour : Screen("detailListTour/{destinationId}") {
+    data object DetailsListTour : Screen("detailListTour/{destinationId}") {
         const val ARG_DESTINATION_ID = "destinationId"
 
         fun createRoute(destinationId: String): String =
             "detailListTour/${Uri.encode(destinationId)}"
     }
-
-    object DeveloperProfile : Screen("developer")
 }

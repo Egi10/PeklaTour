@@ -1,6 +1,5 @@
 package id.co.egifcb.peklatour.peklatour.di
 
-import id.co.egifcb.peklatour.peklatour.data.source.remote.auth.routes.AuthService
 import id.co.egifcb.peklatour.peklatour.data.source.remote.tour.routes.TourService
 import okhttp3.OkHttpClient
 import okhttp3.logging.HttpLoggingInterceptor
@@ -16,10 +15,6 @@ val networkModule = module {
 
     single {
         configRetrofit(get())
-    }
-
-    single {
-        configAuthService(get())
     }
 
     single {
@@ -47,10 +42,6 @@ fun configRetrofit(okHttpClient: OkHttpClient): Retrofit {
         .addConverterFactory(GsonConverterFactory.create())
         .client(okHttpClient)
         .build()
-}
-
-fun configAuthService(retrofit: Retrofit): AuthService {
-    return retrofit.create(AuthService::class.java)
 }
 
 fun configTourService(retrofit: Retrofit): TourService {

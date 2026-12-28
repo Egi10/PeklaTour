@@ -54,8 +54,6 @@ dependencies {
     implementation(libs.retrofit.converter.gson)
     implementation(platform(libs.okhttp.bom))
     implementation(libs.okhttp.logging.interceptor)
-    //QRGen
-    implementation(libs.qrgen.android)
     //Compose
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.material)
@@ -65,12 +63,6 @@ dependencies {
     debugImplementation(libs.androidx.ui.tooling)
     // UI Tests
     debugImplementation(libs.androidx.ui.test.manifest)
-    // Optional - Included automatically by material, only add when you need
-    // the icons but not the material library (e.g. when using Material3 or a
-    // custom design system based on Foundation)
-    implementation(libs.androidx.material.icons.core)
-    // Optional - Add full set of material icons
-    implementation(libs.androidx.material.icons.extended)
     // Optional - Integration with activities
     implementation(libs.androidx.activity.compose)
     // Optional - Integration with ViewModels

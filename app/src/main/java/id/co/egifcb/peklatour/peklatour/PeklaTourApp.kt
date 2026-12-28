@@ -1,6 +1,5 @@
 package id.co.egifcb.peklatour.peklatour
 
-import android.net.Uri
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.Scaffold
@@ -16,7 +15,6 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.get
 import androidx.navigation.navArgument
-import com.google.gson.Gson
 import id.co.egifcb.peklatour.peklatour.core.designsystem.components.CanopyBottomBar
 import id.co.egifcb.peklatour.peklatour.core.designsystem.components.CanopyBottomNavItem
 import id.co.egifcb.peklatour.peklatour.core.designsystem.icon.Bookmark
@@ -27,24 +25,18 @@ import id.co.egifcb.peklatour.peklatour.core.designsystem.icon.HomeFilled
 import id.co.egifcb.peklatour.peklatour.core.designsystem.icon.Info
 import id.co.egifcb.peklatour.peklatour.core.designsystem.icon.InfoFilled
 import id.co.egifcb.peklatour.peklatour.core.designsystem.theme.CanopyTheme
-import id.co.egifcb.peklatour.peklatour.data.repository.tour.model.Order
 import id.co.egifcb.peklatour.peklatour.navigation.Screen
-import id.co.egifcb.peklatour.peklatour.ui.auth.login.LoginRoute
-import id.co.egifcb.peklatour.peklatour.ui.auth.register.RegisterRoute
-import id.co.egifcb.peklatour.peklatour.ui.developer.DeveloperRoute
+import id.co.egifcb.peklatour.peklatour.ui.about.AboutRoute
 import id.co.egifcb.peklatour.peklatour.ui.favorite.FavoriteRoute
 import id.co.egifcb.peklatour.peklatour.ui.home.HomeRoute
-import id.co.egifcb.peklatour.peklatour.ui.listtour.list.ListTourRoute
 import id.co.egifcb.peklatour.peklatour.ui.listtour.details.DetailsRoute
-import id.co.egifcb.peklatour.peklatour.ui.order.OrderRoute
-import id.co.egifcb.peklatour.peklatour.ui.profile.ProfileRoute
+import id.co.egifcb.peklatour.peklatour.ui.listtour.list.ListTourRoute
 import id.co.egifcb.peklatour.peklatour.ui.splashscreen.SplashRoute
-import id.co.egifcb.peklatour.peklatour.ui.ticket.TicketRoute
 
 @Composable
 fun PeklaTourApp(
     modifier: Modifier = Modifier,
-    navHostController: NavHostController = rememberNavController()
+    navHostController: NavHostController = rememberNavController(),
 ) {
     val currentRoute = currentRoute(navHostController)
 
@@ -55,69 +47,59 @@ fun PeklaTourApp(
         contentWindowInsets = WindowInsets(0, 0, 0, 0),
         bottomBar = {
             if (routeBottomBar.contains(currentRoute)) {
-                BottomBar(
-                    navHostController = navHostController
-                )
+                BottomBar(navHostController = navHostController)
             }
         },
-        content = {
+        content = { innerPadding ->
             NavHost(
                 navController = navHostController,
                 startDestination = Screen.Splash.route,
-                modifier = Modifier
-                    .padding(it)
+                modifier = Modifier.padding(innerPadding),
             ) {
-                composable(
-                    route = Screen.Splash.route
-                ) {
+                composable(route = Screen.Splash.route) {
                     SplashRoute(
                         navigationToHome = {
                             navHostController.popBackStack()
                             navHostController.navigate(Screen.Home.route) {
                                 launchSingleTop = true
                             }
-                        }
+                        },
                     )
                 }
 
-                // Dashboard
-                composable(
-                    route = Screen.Home.route
-                ) {
+                composable(route = Screen.Home.route) {
                     HomeRoute(
                         onCategoryClick = { category ->
                             navHostController.navigate(
                                 Screen.ListTour.createRoute(
                                     categoryId = category.id,
                                     categoryLabel = category.name,
-                                )
+                                ),
                             )
                         },
                         onBannerClick = { banner ->
                             if (banner.destinationId.isNotBlank()) {
                                 navHostController.navigate(
-                                    Screen.DetailsListTour.createRoute(destinationId = banner.destinationId)
+                                    Screen.DetailsListTour.createRoute(destinationId = banner.destinationId),
                                 )
                             }
                         },
                         onPopularClick = { destination ->
                             if (destination.id.isNotBlank()) {
                                 navHostController.navigate(
-                                    Screen.DetailsListTour.createRoute(destinationId = destination.id)
+                                    Screen.DetailsListTour.createRoute(destinationId = destination.id),
                                 )
                             }
                         },
                     )
                 }
 
-                composable(
-                    route = Screen.Favorite.route
-                ) {
+                composable(route = Screen.Favorite.route) {
                     FavoriteRoute(
                         onItemClick = { destinationId ->
                             if (destinationId.isNotBlank()) {
                                 navHostController.navigate(
-                                    Screen.DetailsListTour.createRoute(destinationId = destinationId)
+                                    Screen.DetailsListTour.createRoute(destinationId = destinationId),
                                 )
                             }
                         },
@@ -133,108 +115,10 @@ fun PeklaTourApp(
                     )
                 }
 
-                composable(
-                    route = Screen.Order.route
-                ) {
-                    OrderRoute(
-                        detailOnClick = { order ->
-                            val json = Uri.encode(Gson().toJson(order))
-                            navHostController.navigate(
-                                "detail/$json"
-                            )
-                        }
-                    )
+                composable(route = Screen.About.route) {
+                    AboutRoute()
                 }
 
-                composable(
-                    route = Screen.Profile.route
-                ) {
-                    ProfileRoute(
-                        loginOnClick = {
-                            navHostController.navigate(
-                                Screen.Login.route
-                            ) {
-                                launchSingleTop = true
-                            }
-                        },
-                        registerOnClick = {
-                            navHostController.navigate(
-                                Screen.Register.route
-                            ) {
-                                launchSingleTop = true
-                            }
-                        },
-                        logoutOnClick = {
-                            navHostController.popBackStack()
-                            navHostController.navigate(
-                                Screen.Home.route
-                            ) {
-                                popUpTo(Screen.Profile.route) {
-                                    inclusive = true
-                                }
-                            }
-                        },
-                        developerInfoOnClick = {
-                            navHostController.navigate(
-                                Screen.DeveloperProfile.route
-                            )
-                        }
-                    )
-                }
-
-                // Auth
-                composable(
-                    route = Screen.Login.route
-                ) {
-                    LoginRoute(
-                        onSuccessLogin = {
-                            navHostController.popBackStack()
-                            navHostController.navigate(
-                                Screen.Home.route
-                            ) {
-                                popUpTo(Screen.Profile.route) {
-                                    inclusive = true
-                                }
-                            }
-                        }
-                    )
-                }
-
-                composable(
-                    route = Screen.Register.route
-                ) {
-                    RegisterRoute(
-                        onSuccessRegister = {
-                            navHostController.popBackStack()
-                            navHostController.navigate(
-                                Screen.Home.route
-                            ) {
-                                popUpTo(Screen.Profile.route) {
-                                    inclusive = true
-                                }
-                            }
-                        }
-                    )
-                }
-
-                // Detail Order
-                composable(
-                    route = Screen.DetailOrder.route,
-                    arguments = listOf(
-                        navArgument("order") {
-                            type = NavType.StringType
-                        }
-                    )
-                ) { backStack ->
-                    val value = backStack.arguments?.getString("order")
-                    val order = Gson().fromJson(value, Order::class.java)
-
-                    TicketRoute(
-                        order = order
-                    )
-                }
-
-                // ListTour
                 composable(
                     route = Screen.ListTour.route,
                     arguments = listOf(
@@ -246,7 +130,7 @@ fun PeklaTourApp(
                             type = NavType.StringType
                             defaultValue = ""
                         },
-                    )
+                    ),
                 ) { backStack ->
                     val categoryId = backStack.arguments?.getString(Screen.ListTour.ARG_CATEGORY_ID).orEmpty()
                     val categoryLabel = backStack.arguments?.getString(Screen.ListTour.ARG_CATEGORY_LABEL).orEmpty()
@@ -260,22 +144,21 @@ fun PeklaTourApp(
                         onItemClick = { destination ->
                             if (destination.id.isNotBlank()) {
                                 navHostController.navigate(
-                                    Screen.DetailsListTour.createRoute(destinationId = destination.id)
+                                    Screen.DetailsListTour.createRoute(destinationId = destination.id),
                                 )
                             }
                         },
                     )
                 }
 
-                // Detail ListTour
                 composable(
                     route = Screen.DetailsListTour.route,
                     arguments = listOf(
                         navArgument(Screen.DetailsListTour.ARG_DESTINATION_ID) {
                             type = NavType.StringType
                             defaultValue = ""
-                        }
-                    )
+                        },
+                    ),
                 ) { backStack ->
                     val destinationId = backStack.arguments?.getString(Screen.DetailsListTour.ARG_DESTINATION_ID).orEmpty()
 
@@ -286,22 +169,15 @@ fun PeklaTourApp(
                         },
                     )
                 }
-
-                // Developer
-                composable(
-                    route = Screen.DeveloperProfile.route,
-                ) {
-                    DeveloperRoute()
-                }
             }
-        }
+        },
     )
 }
 
 private val routeBottomBar = listOf(
     Screen.Home.route,
     Screen.Favorite.route,
-    Screen.Profile.route
+    Screen.About.route,
 )
 
 @Composable
@@ -324,7 +200,7 @@ private fun BottomBar(
             selectedIcon = CanopyIcons.BookmarkFilled,
         ),
         CanopyBottomNavItem(
-            id = Screen.Profile.route,
+            id = Screen.About.route,
             label = stringResource(id = R.string.nav_about),
             icon = CanopyIcons.Info,
             selectedIcon = CanopyIcons.InfoFilled,

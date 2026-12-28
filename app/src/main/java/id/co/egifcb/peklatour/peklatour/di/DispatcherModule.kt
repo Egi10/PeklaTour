@@ -8,18 +8,8 @@ val dispatcherModule = module {
     single(named(Dispatcher.IO)) {
         Dispatchers.IO
     }
-
-    single(named(Dispatcher.Default)) {
-        Dispatchers.Default
-    }
-
-    single(named(Dispatcher.Main)) {
-        Dispatchers.Main
-    }
 }
 
 enum class Dispatcher {
     IO,
-    Main,
-    Default
 }
