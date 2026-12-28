@@ -1,5 +1,6 @@
 package id.co.egifcb.peklatour.peklatour.data.repository.tour.model
 
+import id.co.egifcb.peklatour.peklatour.data.source.remote.tour.response.DestinationListResponse
 import id.co.egifcb.peklatour.peklatour.data.source.remote.tour.response.HomeDataResponse
 
 fun HomeDataResponse?.mapping(): Home {
@@ -61,6 +62,50 @@ fun HomeDataResponse?.mapping(): Home {
         popularDestinations = popularDestinations,
     )
 }
+
+fun DestinationListResponse?.mapping(): DestinationList {
+    val mappedItems = this?.data.orEmpty().mapIndexedNotNull { index, item ->
+        val name = item.nama?.trim().orEmpty()
+        if (name.isEmpty()) return@mapIndexedNotNull null
+        Destination(
+            id = item.id?.takeIf { it.isNotBlank() } ?: "destination-$index",
+            categoryId = item.kategoriId?.trim().orEmpty(),
+            categoryLabel = item.kategoriLabel?.trim().orEmpty(),
+            templateType = item.templateType?.trim().orEmpty(),
+            name = name,
+            shortLocation = item.lokasiSingkat?.trim().orEmpty(),
+            regencyCity = item.kabupatenKota?.trim().orEmpty(),
+            imageUrl = item.gambarUrl.toValidImageUrlOrNull(),
+            shortEstimate = item.estimasiSingkat?.trim().orEmpty(),
+            leftInfoLabel = item.infoKiriLabel?.trim().orEmpty(),
+            leftInfoValue = item.infoKiriNilai?.trim().orEmpty(),
+            rightInfoLabel = item.infoKananLabel?.trim().orEmpty(),
+            rightInfoValue = item.infoKananNilai?.trim().orEmpty(),
+            descriptionTitle = item.judulDeskripsi?.trim().orEmpty(),
+            description = item.deskripsi?.trim().orEmpty(),
+            highlightTitle = item.sorotanJudul?.trim().orEmpty(),
+            highlightValue = item.sorotanNilai?.trim().orEmpty(),
+            locationTitle = item.lokasiJudul?.trim().orEmpty(),
+            locationContent = item.lokasiIsi?.trim().orEmpty(),
+            point1Title = item.poin1Judul?.trim().orEmpty(),
+            point1Items = item.poin1Items.splitPipeItems(),
+            point2Title = item.poin2Judul?.trim().orEmpty(),
+            point2Items = item.poin2Items.splitPipeItems(),
+            isPopular = item.populer ?: false,
+        )
+    }
+
+    return DestinationList(
+        total = this?.total ?: mappedItems.size,
+        items = mappedItems,
+    )
+}
+
+private fun String?.splitPipeItems(): List<String> =
+    this?.split("|")
+        ?.map { it.trim() }
+        ?.filter { it.isNotEmpty() }
+        .orEmpty()
 
 private fun String?.toValidImageUrlOrNull(): String? {
     val trimmed = this?.trim().orEmpty()

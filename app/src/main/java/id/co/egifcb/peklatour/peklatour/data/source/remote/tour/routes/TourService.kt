@@ -12,6 +12,12 @@ interface TourService {
     ): HomeResponse
 
     @GET("exec")
+    suspend fun getDestinationsByCategory(
+        @Query("kategori") categoryId: String,
+        @Query("action") action: String = ActionMode.LIST.value
+    ): DestinationListResponse
+
+    @GET("exec")
     suspend fun getOrder(
         @Query("action") action: String = ActionMode.ORDER.value
     ): BaseResponse<OrderResponse>

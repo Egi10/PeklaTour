@@ -78,4 +78,12 @@
     <string name="home_error_message">Terjadi gangguan jaringan saat mengambil daftar wisata. Silakan coba lagi.</string>
     <string name="home_empty_title">Belum Ada Destinasi</string>
     <string name="home_empty_description">Data wisata Sumatera Barat belum tersedia saat ini. Silakan muat ulang beberapa saat lagi.</string>
+    <string name="list_title">Wisata %1$s</string>
+    <string name="list_subtitle">Sumatera Barat</string>
+    <string name="list_count_badge">%1$d %2$s</string>
+    <string name="list_back_description">Kembali</string>
+    <string name="list_empty_title">Belum Ada Destinasi</string>
+    <string name="list_empty_description">Belum ada destinasi wisata untuk kategori %1$s saat ini.</string>
+    <string name="list_error_title">Gagal Memuat Data</string>
+    <string name="list_error_message">Terjadi gangguan jaringan saat mengambil daftar wisata. Silakan coba lagi.</string>
 </resources>
