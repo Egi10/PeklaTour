@@ -2,15 +2,12 @@ package id.co.egifcb.peklatour.peklatour.ui.listtour.details
 
 import android.content.Context
 import android.content.Intent
-import android.widget.Toast
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.res.stringResource
-import id.co.egifcb.peklatour.peklatour.R
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import id.co.egifcb.peklatour.peklatour.data.repository.tour.model.DestinationDetail
 import org.koin.androidx.compose.koinViewModel
 
@@ -22,8 +19,7 @@ fun DetailsRoute(
     viewModel: DetailsViewModel = koinViewModel(),
 ) {
     val context = LocalContext.current
-    val favoriteComingSoonMessage = stringResource(id = R.string.detail_favorite_coming_soon)
-    val uiState by viewModel.uiState.collectAsState()
+    val uiState by viewModel.uiState.collectAsStateWithLifecycle()
 
     LaunchedEffect(key1 = destinationId) {
         viewModel.getDestinationDetail(destinationId = destinationId)
@@ -33,13 +29,7 @@ fun DetailsRoute(
         uiState = uiState,
         onNavigateBack = onNavigateBack,
         onRetry = { viewModel.getDestinationDetail(destinationId = destinationId) },
-        onFavoriteClick = {
-            Toast.makeText(
-                context,
-                favoriteComingSoonMessage,
-                Toast.LENGTH_SHORT,
-            ).show()
-        },
+        onFavoriteClick = viewModel::toggleFavorite,
         onShareClick = { detail ->
             shareDestination(context = context, detail = detail)
         },

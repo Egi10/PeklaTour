@@ -5,6 +5,7 @@ import android.net.Uri
 sealed class Screen(val route: String) {
     object Splash : Screen("splash")
     object Home : Screen("home")
+    object Favorite : Screen("favorite")
     object Order : Screen("order")
     object Profile : Screen("profile")
     object Login : Screen("login")

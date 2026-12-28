@@ -49,7 +49,9 @@ fun DetailsScreen(
     onShareClick: (DestinationDetail) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val detailData = (uiState as? DetailsUiState.Success)?.detail
+    val successState = uiState as? DetailsUiState.Success
+    val detailData = successState?.detail
+    val isFavorite = successState?.isFavorite ?: false
     val topBarTitle = stringResource(id = mapDetailTitleRes(detailData?.templateType))
 
     Scaffold(
@@ -76,6 +78,7 @@ fun DetailsScreen(
         bottomBar = {
             if (detailData != null) {
                 DetailBottomBar(
+                    isFavorite = isFavorite,
                     onFavoriteClick = { onFavoriteClick(detailData) },
                     onShareClick = { onShareClick(detailData) },
                 )

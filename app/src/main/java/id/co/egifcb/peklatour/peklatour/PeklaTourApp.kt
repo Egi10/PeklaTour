@@ -19,19 +19,20 @@ import androidx.navigation.navArgument
 import com.google.gson.Gson
 import id.co.egifcb.peklatour.peklatour.core.designsystem.components.CanopyBottomBar
 import id.co.egifcb.peklatour.peklatour.core.designsystem.components.CanopyBottomNavItem
+import id.co.egifcb.peklatour.peklatour.core.designsystem.icon.Bookmark
+import id.co.egifcb.peklatour.peklatour.core.designsystem.icon.BookmarkFilled
 import id.co.egifcb.peklatour.peklatour.core.designsystem.icon.CanopyIcons
 import id.co.egifcb.peklatour.peklatour.core.designsystem.icon.Home
 import id.co.egifcb.peklatour.peklatour.core.designsystem.icon.HomeFilled
-import id.co.egifcb.peklatour.peklatour.core.designsystem.icon.Order
-import id.co.egifcb.peklatour.peklatour.core.designsystem.icon.OrderFilled
-import id.co.egifcb.peklatour.peklatour.core.designsystem.icon.Profile
-import id.co.egifcb.peklatour.peklatour.core.designsystem.icon.ProfileFilled
+import id.co.egifcb.peklatour.peklatour.core.designsystem.icon.Info
+import id.co.egifcb.peklatour.peklatour.core.designsystem.icon.InfoFilled
 import id.co.egifcb.peklatour.peklatour.core.designsystem.theme.CanopyTheme
 import id.co.egifcb.peklatour.peklatour.data.repository.tour.model.Order
 import id.co.egifcb.peklatour.peklatour.navigation.Screen
 import id.co.egifcb.peklatour.peklatour.ui.auth.login.LoginRoute
 import id.co.egifcb.peklatour.peklatour.ui.auth.register.RegisterRoute
 import id.co.egifcb.peklatour.peklatour.ui.developer.DeveloperRoute
+import id.co.egifcb.peklatour.peklatour.ui.favorite.FavoriteRoute
 import id.co.egifcb.peklatour.peklatour.ui.home.HomeRoute
 import id.co.egifcb.peklatour.peklatour.ui.listtour.list.ListTourRoute
 import id.co.egifcb.peklatour.peklatour.ui.listtour.details.DetailsRoute
@@ -104,6 +105,29 @@ fun PeklaTourApp(
                                 navHostController.navigate(
                                     Screen.DetailsListTour.createRoute(destinationId = destination.id)
                                 )
+                            }
+                        },
+                    )
+                }
+
+                composable(
+                    route = Screen.Favorite.route
+                ) {
+                    FavoriteRoute(
+                        onItemClick = { destinationId ->
+                            if (destinationId.isNotBlank()) {
+                                navHostController.navigate(
+                                    Screen.DetailsListTour.createRoute(destinationId = destinationId)
+                                )
+                            }
+                        },
+                        onExploreClick = {
+                            navHostController.navigate(Screen.Home.route) {
+                                popUpTo(navHostController.graph[Screen.Home.route].id) {
+                                    saveState = false
+                                }
+                                restoreState = true
+                                launchSingleTop = true
                             }
                         },
                     )
@@ -276,7 +300,7 @@ fun PeklaTourApp(
 
 private val routeBottomBar = listOf(
     Screen.Home.route,
-    Screen.Order.route,
+    Screen.Favorite.route,
     Screen.Profile.route
 )
 
@@ -294,16 +318,16 @@ private fun BottomBar(
             selectedIcon = CanopyIcons.HomeFilled,
         ),
         CanopyBottomNavItem(
-            id = Screen.Order.route,
-            label = stringResource(id = R.string.pesanan),
-            icon = CanopyIcons.Order,
-            selectedIcon = CanopyIcons.OrderFilled,
+            id = Screen.Favorite.route,
+            label = stringResource(id = R.string.nav_favorite),
+            icon = CanopyIcons.Bookmark,
+            selectedIcon = CanopyIcons.BookmarkFilled,
         ),
         CanopyBottomNavItem(
             id = Screen.Profile.route,
-            label = stringResource(id = R.string.akun_saya),
-            icon = CanopyIcons.Profile,
-            selectedIcon = CanopyIcons.ProfileFilled,
+            label = stringResource(id = R.string.nav_about),
+            icon = CanopyIcons.Info,
+            selectedIcon = CanopyIcons.InfoFilled,
         ),
     )
 

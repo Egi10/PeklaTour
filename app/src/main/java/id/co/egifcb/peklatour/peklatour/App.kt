@@ -18,6 +18,7 @@ class App : Application() {
                 networkModule,
                 dispatcherModule,
                 preferencesModule,
+                databaseModule,
                 dataSourceModule,
                 repositoryModule,
                 viewModelModule
