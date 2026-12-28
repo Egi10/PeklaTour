@@ -19,14 +19,8 @@ val CanopyIcons.Profile: ImageVector
 
 private var _profile: ImageVector? = null
 
-@Preview(name = "Profile (Light)")
+@Preview(name = "Profile")
 @Composable
 private fun ProfileLightPreview() {
-    CanopyTheme(darkTheme = false) { CanopyIconPreview(CanopyIcons.Profile) }
-}
-
-@Preview(name = "Profile (Dark)")
-@Composable
-private fun ProfileDarkPreview() {
-    CanopyTheme(darkTheme = true) { CanopyIconPreview(CanopyIcons.Profile) }
+    CanopyTheme { CanopyIconPreview(CanopyIcons.Profile) }
 }

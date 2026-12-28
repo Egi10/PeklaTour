@@ -114,14 +114,8 @@ private fun CanopyChipPreviewContent() {
     }
 }
 
-@Preview(name = "CanopyFilterChip (Light)")
+@Preview(name = "CanopyFilterChip")
 @Composable
 private fun CanopyChipLightPreview() {
-    CanopyTheme(darkTheme = false) { CanopyChipPreviewContent() }
-}
-
-@Preview(name = "CanopyFilterChip (Dark)")
-@Composable
-private fun CanopyChipDarkPreview() {
-    CanopyTheme(darkTheme = true) { CanopyChipPreviewContent() }
+    CanopyTheme { CanopyChipPreviewContent() }
 }

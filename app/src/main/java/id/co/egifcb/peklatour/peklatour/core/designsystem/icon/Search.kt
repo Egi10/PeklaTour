@@ -16,14 +16,8 @@ val CanopyIcons.Search: ImageVector
 
 private var _search: ImageVector? = null
 
-@Preview(name = "Search (Light)")
+@Preview(name = "Search")
 @Composable
 private fun SearchLightPreview() {
-    CanopyTheme(darkTheme = false) { CanopyIconPreview(CanopyIcons.Search) }
-}
-
-@Preview(name = "Search (Dark)")
-@Composable
-private fun SearchDarkPreview() {
-    CanopyTheme(darkTheme = true) { CanopyIconPreview(CanopyIcons.Search) }
+    CanopyTheme { CanopyIconPreview(CanopyIcons.Search) }
 }

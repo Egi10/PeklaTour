@@ -1,7 +1,6 @@
 package id.co.egifcb.peklatour.peklatour.core.designsystem.theme
 
 import androidx.compose.foundation.LocalIndication
-import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.selection.LocalTextSelectionColors
@@ -15,52 +14,6 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-
-private val DarkCanopyColors = CanopyColors(
-    isDark = true,
-    accent = Color(0xFFD97707),
-    primary = Color(0xFF91D78A),
-    onPrimary = Color(0xFF003909),
-    primaryContainer = Color(0xFF1B5E20),
-    onPrimaryContainer = Color(0xFF90D689),
-    secondary = Color(0xFFFFB77D),
-    onSecondary = Color(0xFF4D2600),
-    secondaryContainer = Color(0xFFD97707),
-    onSecondaryContainer = Color(0xFF3C1C00),
-    tertiary = Color(0xFFFFB1C8),
-    onTertiary = Color(0xFF5D1133),
-    tertiaryContainer = Color(0xFF883454),
-    onTertiaryContainer = Color(0xFFFFAEC6),
-    error = Color(0xFFFFB4AB),
-    onError = Color(0xFF690005),
-    errorContainer = Color(0xFF93000A),
-    onErrorContainer = Color(0xFFFFDAD6),
-    background = Color(0xFF0C1510),
-    onBackground = Color(0xFFDBE5DB),
-    surface = Color(0xFF0C1510),
-    surfaceDim = Color(0xFF0C1510),
-    surfaceBright = Color(0xFF323B34),
-    surfaceContainerLowest = Color(0xFF07100A),
-    surfaceContainerLow = Color(0xFF151E17),
-    surfaceContainer = Color(0xFF19221B),
-    surfaceContainerHigh = Color(0xFF232C26),
-    surfaceContainerHighest = Color(0xFF2E3730),
-    onSurface = Color(0xFFDBE5DB),
-    surfaceVariant = Color(0xFF41493E),
-    onSurfaceVariant = Color(0xFFC0C9BB),
-    outline = Color(0xFF8A9386),
-    outlineVariant = Color(0xFF41493E),
-    inverseSurface = Color(0xFFDBE5DB),
-    inverseOnSurface = Color(0xFF29332C),
-    inversePrimary = Color(0xFF2A6B2C),
-    scrimTop = Color.Transparent,
-    scrimBottom = Color(0xDD07100A),
-    modalScrim = Color(0x88000000),
-    successSoft = Color(0xFF173D1B),
-    onSuccessSoft = Color(0xFF90D689),
-    warningSoft = Color(0xFF4D2600),
-    onWarningSoft = Color(0xFFFFB77D),
-)
 
 private val LightCanopyColors = CanopyColors(
     isDark = false,
@@ -231,10 +184,9 @@ private val DefaultCanopyElevation = CanopyElevation(
  */
 @Composable
 fun CanopyTheme(
-    darkTheme: Boolean = isSystemInDarkTheme(),
     content: @Composable () -> Unit,
 ) {
-    val canopyColors = if (darkTheme) DarkCanopyColors else LightCanopyColors
+    val canopyColors = LightCanopyColors
 
     val selectionColors = remember(canopyColors.primary) {
         TextSelectionColors(

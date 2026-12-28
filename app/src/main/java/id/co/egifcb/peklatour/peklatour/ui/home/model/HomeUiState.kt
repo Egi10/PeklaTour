@@ -1,15 +1,17 @@
 package id.co.egifcb.peklatour.peklatour.ui.home.model
 
-import id.co.egifcb.peklatour.peklatour.data.repository.tour.model.DestinationFavorite
-import id.co.egifcb.peklatour.peklatour.data.repository.tour.model.Promo
-import id.co.egifcb.peklatour.peklatour.data.repository.tour.model.TourType
+import id.co.egifcb.peklatour.peklatour.data.repository.tour.model.HomeBanner
+import id.co.egifcb.peklatour.peklatour.data.repository.tour.model.HomeCategory
+import id.co.egifcb.peklatour.peklatour.data.repository.tour.model.HomePopularDestination
 
-data class HomeUiState(
-    val loading: Boolean = false,
-    val isSuccess: Boolean = false,
-    val isError: Boolean = false,
-    val promo: List<Promo> = listOf(),
-    val destinationFavorite: List<DestinationFavorite> = listOf(),
-    val tourType: List<TourType> = listOf(),
-    val error: String = "",
-)
+sealed interface HomeUiState {
+    data object Loading : HomeUiState
+    data object Empty : HomeUiState
+    data class Success(
+        val banners: List<HomeBanner>,
+        val categories: List<HomeCategory>,
+        val popularDestinations: List<HomePopularDestination>,
+    ) : HomeUiState
+
+    data class Error(val message: String) : HomeUiState
+}

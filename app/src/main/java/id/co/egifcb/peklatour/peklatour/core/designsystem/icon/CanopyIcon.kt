@@ -161,14 +161,8 @@ private fun CanopyIconCatalogContent() {
     }
 }
 
-@Preview(name = "Icon Catalog (Light)")
+@Preview(name = "Icon Catalog")
 @Composable
 private fun CanopyIconLightPreview() {
-    CanopyTheme(darkTheme = false) { CanopyIconCatalogContent() }
-}
-
-@Preview(name = "Icon Catalog (Dark)")
-@Composable
-private fun CanopyIconDarkPreview() {
-    CanopyTheme(darkTheme = true) { CanopyIconCatalogContent() }
+    CanopyTheme { CanopyIconCatalogContent() }
 }

@@ -31,14 +31,8 @@ val CanopyIcons.Order: ImageVector
 
 private var _order: ImageVector? = null
 
-@Preview(name = "Order (Light)")
+@Preview(name = "Order")
 @Composable
 private fun OrderLightPreview() {
-    CanopyTheme(darkTheme = false) { CanopyIconPreview(CanopyIcons.Order) }
-}
-
-@Preview(name = "Order (Dark)")
-@Composable
-private fun OrderDarkPreview() {
-    CanopyTheme(darkTheme = true) { CanopyIconPreview(CanopyIcons.Order) }
+    CanopyTheme { CanopyIconPreview(CanopyIcons.Order) }
 }

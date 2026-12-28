@@ -7,6 +7,11 @@ import retrofit2.http.Query
 
 interface TourService {
     @GET("exec")
+    suspend fun getHome(
+        @Query("action") action: String = ActionMode.HOME.value
+    ): HomeResponse
+
+    @GET("exec")
     suspend fun getOrder(
         @Query("action") action: String = ActionMode.ORDER.value
     ): BaseResponse<OrderResponse>

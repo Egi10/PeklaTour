@@ -39,15 +39,11 @@ class TourRepositoryImpl(
 
     override fun getHome(): Flow<PeklaTourResult<Home>> {
         return flow {
-            val promo = tourRemoteDataSource.getPromo()
-            val tourType = tourRemoteDataSource.getTourType()
-            val destinationFavorite = tourRemoteDataSource.getDestinationFavorite()
-
-            emit(
-                Triple(
-                    promo, tourType, destinationFavorite
-                )
-            )
+            val response = tourRemoteDataSource.getHome()
+            if (response.status != null && !response.status.equals("success", ignoreCase = true)) {
+                error("Gagal memuat data beranda")
+            }
+            emit(response.data)
         }.map {
             it.mapping()
         }.asResult().flowOn(dispatcher)

@@ -18,14 +18,8 @@ val CanopyIcons.ErrorCircle: ImageVector
 
 private var _errorCircle: ImageVector? = null
 
-@Preview(name = "Error Circle (Light)")
+@Preview(name = "Error Circle")
 @Composable
 private fun ErrorCircleLightPreview() {
-    CanopyTheme(darkTheme = false) { CanopyIconPreview(CanopyIcons.ErrorCircle) }
-}
-
-@Preview(name = "Error Circle (Dark)")
-@Composable
-private fun ErrorCircleDarkPreview() {
-    CanopyTheme(darkTheme = true) { CanopyIconPreview(CanopyIcons.ErrorCircle) }
+    CanopyTheme { CanopyIconPreview(CanopyIcons.ErrorCircle) }
 }

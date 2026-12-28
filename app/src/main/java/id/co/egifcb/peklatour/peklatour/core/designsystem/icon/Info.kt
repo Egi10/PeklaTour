@@ -18,14 +18,8 @@ val CanopyIcons.Info: ImageVector
 
 private var _info: ImageVector? = null
 
-@Preview(name = "Info (Light)")
+@Preview(name = "Info")
 @Composable
 private fun InfoLightPreview() {
-    CanopyTheme(darkTheme = false) { CanopyIconPreview(CanopyIcons.Info) }
-}
-
-@Preview(name = "Info (Dark)")
-@Composable
-private fun InfoDarkPreview() {
-    CanopyTheme(darkTheme = true) { CanopyIconPreview(CanopyIcons.Info) }
+    CanopyTheme { CanopyIconPreview(CanopyIcons.Info) }
 }

@@ -197,14 +197,8 @@ private fun CanopyCardPreviewContent() {
     }
 }
 
-@Preview(name = "CanopyCard (Light)")
+@Preview(name = "CanopyCard")
 @Composable
 private fun CanopyCardLightPreview() {
-    CanopyTheme(darkTheme = false) { CanopyCardPreviewContent() }
-}
-
-@Preview(name = "CanopyCard (Dark)")
-@Composable
-private fun CanopyCardDarkPreview() {
-    CanopyTheme(darkTheme = true) { CanopyCardPreviewContent() }
+    CanopyTheme { CanopyCardPreviewContent() }
 }

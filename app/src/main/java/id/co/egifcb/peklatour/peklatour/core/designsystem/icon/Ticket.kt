@@ -33,14 +33,8 @@ val CanopyIcons.Ticket: ImageVector
 
 private var _ticket: ImageVector? = null
 
-@Preview(name = "Ticket (Light)")
+@Preview(name = "Ticket")
 @Composable
 private fun TicketLightPreview() {
-    CanopyTheme(darkTheme = false) { CanopyIconPreview(CanopyIcons.Ticket) }
-}
-
-@Preview(name = "Ticket (Dark)")
-@Composable
-private fun TicketDarkPreview() {
-    CanopyTheme(darkTheme = true) { CanopyIconPreview(CanopyIcons.Ticket) }
+    CanopyTheme { CanopyIconPreview(CanopyIcons.Ticket) }
 }

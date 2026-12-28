@@ -158,27 +158,15 @@ fun CanopyErrorState(
     }
 }
 
-@Preview(name = "CanopyEmptyState (Light)", widthDp = 360, heightDp = 420)
+@Preview(name = "CanopyEmptyState", widthDp = 360, heightDp = 420)
 @Composable
 private fun CanopyEmptyStateLightPreview() {
-    CanopyTheme(darkTheme = false) {
+    CanopyTheme {
         CanopyEmptyState(
             title = "Belum Ada Pesanan",
             description = "Jelajahi destinasi pulau dan gunung favoritmu sekarang.",
             actionText = "Pilih Tour Mu",
             onActionClick = {},
-            modifier = Modifier.background(CanopyTheme.colors.background),
-        )
-    }
-}
-
-@Preview(name = "CanopyErrorState (Dark)", widthDp = 360, heightDp = 420)
-@Composable
-private fun CanopyErrorStateDarkPreview() {
-    CanopyTheme(darkTheme = true) {
-        CanopyErrorState(
-            message = "Koneksi terputus. Periksa jaringan internet Anda dan coba lagi.",
-            onRetry = {},
             modifier = Modifier.background(CanopyTheme.colors.background),
         )
     }

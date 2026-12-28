@@ -14,14 +14,8 @@ val CanopyIcons.ChevronRight: ImageVector
 
 private var _chevronRight: ImageVector? = null
 
-@Preview(name = "Chevron Right (Light)")
+@Preview(name = "Chevron Right")
 @Composable
 private fun ChevronRightLightPreview() {
-    CanopyTheme(darkTheme = false) { CanopyIconPreview(CanopyIcons.ChevronRight) }
-}
-
-@Preview(name = "Chevron Right (Dark)")
-@Composable
-private fun ChevronRightDarkPreview() {
-    CanopyTheme(darkTheme = true) { CanopyIconPreview(CanopyIcons.ChevronRight) }
+    CanopyTheme { CanopyIconPreview(CanopyIcons.ChevronRight) }
 }

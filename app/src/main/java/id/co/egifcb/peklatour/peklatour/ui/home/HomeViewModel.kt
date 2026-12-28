@@ -5,60 +5,47 @@ import androidx.lifecycle.viewModelScope
 import id.co.egifcb.peklatour.peklatour.data.repository.tour.TourRepository
 import id.co.egifcb.peklatour.peklatour.ui.home.model.HomeUiState
 import id.co.egifcb.peklatour.peklatour.until.PeklaTourResult
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
 class HomeViewModel(
-    private val tourRepository: TourRepository
-): ViewModel() {
+    private val tourRepository: TourRepository,
+) : ViewModel() {
 
-    private var _uiState = MutableStateFlow(HomeUiState())
+    private val _uiState = MutableStateFlow<HomeUiState>(HomeUiState.Loading)
     val uiState = _uiState.asStateFlow()
+
+    private var fetchHomeJob: Job? = null
 
     init {
         getHome()
     }
 
     fun getHome() {
-        viewModelScope.launch {
+        fetchHomeJob?.cancel()
+        fetchHomeJob = viewModelScope.launch {
             tourRepository.getHome()
-                .collect {
-                    when(it) {
-                        is PeklaTourResult.Loading -> {
-                            _uiState.update { state ->
-                                state.copy(
-                                    loading = true,
-                                    isSuccess = false,
-                                    isError = false
-                                )
-                            }
-                        }
-
+                .collect { result ->
+                    _uiState.value = when (result) {
+                        is PeklaTourResult.Loading -> HomeUiState.Loading
                         is PeklaTourResult.Success -> {
-                            _uiState.update { state ->
-                                state.copy(
-                                    loading = false,
-                                    isSuccess = true,
-                                    isError = false,
-                                    promo = it.data.promo,
-                                    tourType = it.data.tourType,
-                                    destinationFavorite = it.data.destinationFavorite
+                            val home = result.data
+                            if (home.isEmpty) {
+                                HomeUiState.Empty
+                            } else {
+                                HomeUiState.Success(
+                                    banners = home.banners,
+                                    categories = home.categories,
+                                    popularDestinations = home.popularDestinations,
                                 )
                             }
                         }
 
-                        is PeklaTourResult.Error -> {
-                            _uiState.update { state ->
-                                state.copy(
-                                    loading = false,
-                                    isSuccess = false,
-                                    isError = true,
-                                    error = it.exception ?: "Error"
-                                )
-                            }
-                        }
+                        is PeklaTourResult.Error -> HomeUiState.Error(
+                            message = result.exception.orEmpty(),
+                        )
                     }
                 }
         }

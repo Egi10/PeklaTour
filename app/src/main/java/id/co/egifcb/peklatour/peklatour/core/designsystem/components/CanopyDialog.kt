@@ -115,10 +115,10 @@ fun CanopyAlertDialog(
     }
 }
 
-@Preview(name = "CanopyAlertDialog (Light)")
+@Preview(name = "CanopyAlertDialog")
 @Composable
 private fun CanopyAlertDialogLightPreview() {
-    CanopyTheme(darkTheme = false) {
+    CanopyTheme {
         CanopyAlertDialog(
             title = "Keluar dari Akun",
             message = "Apakah Anda yakin ingin keluar dari akun Pekla Tour?",
@@ -127,21 +127,6 @@ private fun CanopyAlertDialogLightPreview() {
             onDismissRequest = {},
             icon = CanopyIcons.Logout,
             isDestructive = true,
-        )
-    }
-}
-
-@Preview(name = "CanopyAlertDialog (Dark)")
-@Composable
-private fun CanopyAlertDialogDarkPreview() {
-    CanopyTheme(darkTheme = true) {
-        CanopyAlertDialog(
-            title = "Konfirmasi Pesanan",
-            message = "Paket Pulau Sirandah untuk 4 penumpang siap dipesan.",
-            confirmText = "Pesan Tour",
-            onConfirm = {},
-            onDismissRequest = {},
-            icon = CanopyIcons.CheckCircle,
         )
     }
 }

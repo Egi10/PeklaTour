@@ -25,14 +25,8 @@ val CanopyIcons.VisibilityOff: ImageVector
 
 private var _visibilityOff: ImageVector? = null
 
-@Preview(name = "Visibility Off (Light)")
+@Preview(name = "Visibility Off")
 @Composable
 private fun VisibilityOffLightPreview() {
-    CanopyTheme(darkTheme = false) { CanopyIconPreview(CanopyIcons.VisibilityOff) }
-}
-
-@Preview(name = "Visibility Off (Dark)")
-@Composable
-private fun VisibilityOffDarkPreview() {
-    CanopyTheme(darkTheme = true) { CanopyIconPreview(CanopyIcons.VisibilityOff) }
+    CanopyTheme { CanopyIconPreview(CanopyIcons.VisibilityOff) }
 }

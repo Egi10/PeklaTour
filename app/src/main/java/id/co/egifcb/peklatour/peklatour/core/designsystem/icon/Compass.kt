@@ -19,14 +19,8 @@ val CanopyIcons.Compass: ImageVector
 
 private var _compass: ImageVector? = null
 
-@Preview(name = "Compass (Light)")
+@Preview(name = "Compass")
 @Composable
 private fun CompassLightPreview() {
-    CanopyTheme(darkTheme = false) { CanopyIconPreview(CanopyIcons.Compass) }
-}
-
-@Preview(name = "Compass (Dark)")
-@Composable
-private fun CompassDarkPreview() {
-    CanopyTheme(darkTheme = true) { CanopyIconPreview(CanopyIcons.Compass) }
+    CanopyTheme { CanopyIconPreview(CanopyIcons.Compass) }
 }

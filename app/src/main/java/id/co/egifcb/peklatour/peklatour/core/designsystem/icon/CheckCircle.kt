@@ -17,14 +17,8 @@ val CanopyIcons.CheckCircle: ImageVector
 
 private var _checkCircle: ImageVector? = null
 
-@Preview(name = "Check Circle (Light)")
+@Preview(name = "Check Circle")
 @Composable
 private fun CheckCircleLightPreview() {
-    CanopyTheme(darkTheme = false) { CanopyIconPreview(CanopyIcons.CheckCircle) }
-}
-
-@Preview(name = "Check Circle (Dark)")
-@Composable
-private fun CheckCircleDarkPreview() {
-    CanopyTheme(darkTheme = true) { CanopyIconPreview(CanopyIcons.CheckCircle) }
+    CanopyTheme { CanopyIconPreview(CanopyIcons.CheckCircle) }
 }

@@ -26,14 +26,8 @@ val CanopyIcons.Home: ImageVector
 
 private var _home: ImageVector? = null
 
-@Preview(name = "Home (Light)")
+@Preview(name = "Home")
 @Composable
 private fun HomeLightPreview() {
-    CanopyTheme(darkTheme = false) { CanopyIconPreview(CanopyIcons.Home) }
-}
-
-@Preview(name = "Home (Dark)")
-@Composable
-private fun HomeDarkPreview() {
-    CanopyTheme(darkTheme = true) { CanopyIconPreview(CanopyIcons.Home) }
+    CanopyTheme { CanopyIconPreview(CanopyIcons.Home) }
 }

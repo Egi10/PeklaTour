@@ -20,14 +20,8 @@ val CanopyIcons.Visibility: ImageVector
 
 private var _visibility: ImageVector? = null
 
-@Preview(name = "Visibility (Light)")
+@Preview(name = "Visibility")
 @Composable
 private fun VisibilityLightPreview() {
-    CanopyTheme(darkTheme = false) { CanopyIconPreview(CanopyIcons.Visibility) }
-}
-
-@Preview(name = "Visibility (Dark)")
-@Composable
-private fun VisibilityDarkPreview() {
-    CanopyTheme(darkTheme = true) { CanopyIconPreview(CanopyIcons.Visibility) }
+    CanopyTheme { CanopyIconPreview(CanopyIcons.Visibility) }
 }

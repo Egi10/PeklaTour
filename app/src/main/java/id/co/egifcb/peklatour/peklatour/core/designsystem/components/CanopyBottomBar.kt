@@ -172,14 +172,8 @@ private fun CanopyBottomBarPreviewContent() {
     )
 }
 
-@Preview(name = "CanopyBottomBar (Light)")
+@Preview(name = "CanopyBottomBar")
 @Composable
 private fun CanopyBottomBarLightPreview() {
-    CanopyTheme(darkTheme = false) { CanopyBottomBarPreviewContent() }
-}
-
-@Preview(name = "CanopyBottomBar (Dark)")
-@Composable
-private fun CanopyBottomBarDarkPreview() {
-    CanopyTheme(darkTheme = true) { CanopyBottomBarPreviewContent() }
+    CanopyTheme { CanopyBottomBarPreviewContent() }
 }

@@ -250,14 +250,8 @@ private fun CanopyButtonPreviewContent() {
     }
 }
 
-@Preview(name = "CanopyButton (Light)")
+@Preview(name = "CanopyButton")
 @Composable
 private fun CanopyButtonLightPreview() {
-    CanopyTheme(darkTheme = false) { CanopyButtonPreviewContent() }
-}
-
-@Preview(name = "CanopyButton (Dark)")
-@Composable
-private fun CanopyButtonDarkPreview() {
-    CanopyTheme(darkTheme = true) { CanopyButtonPreviewContent() }
+    CanopyTheme { CanopyButtonPreviewContent() }
 }

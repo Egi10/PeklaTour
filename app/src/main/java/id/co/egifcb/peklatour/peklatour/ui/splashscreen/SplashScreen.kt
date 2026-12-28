@@ -117,21 +117,10 @@ fun SplashScreen(
     }
 }
 
-@Preview(name = "Splash Screen (Light)")
+@Preview(name = "Splash Screen")
 @Composable
-private fun SplashScreenLightPreview() {
-    CanopyTheme(darkTheme = false) {
-        SplashScreen(
-            versionName = "2.1.0",
-            modifier = Modifier.background(CanopyTheme.colors.background),
-        )
-    }
-}
-
-@Preview(name = "Splash Screen (Dark)")
-@Composable
-private fun SplashScreenDarkPreview() {
-    CanopyTheme(darkTheme = true) {
+private fun SplashScreenPreview() {
+    CanopyTheme {
         SplashScreen(
             versionName = "2.1.0",
             modifier = Modifier.background(CanopyTheme.colors.background),

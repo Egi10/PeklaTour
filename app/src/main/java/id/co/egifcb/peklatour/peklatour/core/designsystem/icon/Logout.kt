@@ -22,14 +22,8 @@ val CanopyIcons.Logout: ImageVector
 
 private var _logout: ImageVector? = null
 
-@Preview(name = "Logout (Light)")
+@Preview(name = "Logout")
 @Composable
 private fun LogoutLightPreview() {
-    CanopyTheme(darkTheme = false) { CanopyIconPreview(CanopyIcons.Logout) }
-}
-
-@Preview(name = "Logout (Dark)")
-@Composable
-private fun LogoutDarkPreview() {
-    CanopyTheme(darkTheme = true) { CanopyIconPreview(CanopyIcons.Logout) }
+    CanopyTheme { CanopyIconPreview(CanopyIcons.Logout) }
 }

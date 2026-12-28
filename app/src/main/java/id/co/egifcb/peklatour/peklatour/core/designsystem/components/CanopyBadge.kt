@@ -147,14 +147,8 @@ private fun CanopyBadgePreviewContent() {
     }
 }
 
-@Preview(name = "CanopyBadge (Light)")
+@Preview(name = "CanopyBadge")
 @Composable
 private fun CanopyBadgeLightPreview() {
-    CanopyTheme(darkTheme = false) { CanopyBadgePreviewContent() }
-}
-
-@Preview(name = "CanopyBadge (Dark)")
-@Composable
-private fun CanopyBadgeDarkPreview() {
-    CanopyTheme(darkTheme = true) { CanopyBadgePreviewContent() }
+    CanopyTheme { CanopyBadgePreviewContent() }
 }

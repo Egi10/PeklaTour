@@ -70,4 +70,12 @@
     <string name="splash_subtitle">Wisata Sumatera Barat</string>
     <string name="splash_tagline">Jelajahi pesona wisata alam, budaya, dan kuliner\nSumatera Barat.</string>
     <string name="splash_version">Versi %1$s</string>
+    <string name="home_categories_title">Kategori Wisata Sumbar</string>
+    <string name="home_categories_count">%1$d Kategori</string>
+    <string name="home_popular_title">Destinasi Paling Sering Dikunjungi</string>
+    <string name="home_see_all">Lihat Semua</string>
+    <string name="home_error_title">Gagal Memuat Data</string>
+    <string name="home_error_message">Terjadi gangguan jaringan saat mengambil daftar wisata. Silakan coba lagi.</string>
+    <string name="home_empty_title">Belum Ada Destinasi</string>
+    <string name="home_empty_description">Data wisata Sumatera Barat belum tersedia saat ini. Silakan muat ulang beberapa saat lagi.</string>
 </resources>

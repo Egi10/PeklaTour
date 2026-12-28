@@ -16,14 +16,8 @@ val CanopyIcons.ArrowBack: ImageVector
 
 private var _arrowBack: ImageVector? = null
 
-@Preview(name = "Arrow Back (Light)")
+@Preview(name = "Arrow Back")
 @Composable
 private fun ArrowBackLightPreview() {
-    CanopyTheme(darkTheme = false) { CanopyIconPreview(CanopyIcons.ArrowBack) }
-}
-
-@Preview(name = "Arrow Back (Dark)")
-@Composable
-private fun ArrowBackDarkPreview() {
-    CanopyTheme(darkTheme = true) { CanopyIconPreview(CanopyIcons.ArrowBack) }
+    CanopyTheme { CanopyIconPreview(CanopyIcons.ArrowBack) }
 }

@@ -20,14 +20,8 @@ val CanopyIcons.Location: ImageVector
 
 private var _location: ImageVector? = null
 
-@Preview(name = "Location (Light)")
+@Preview(name = "Location")
 @Composable
 private fun LocationLightPreview() {
-    CanopyTheme(darkTheme = false) { CanopyIconPreview(CanopyIcons.Location) }
-}
-
-@Preview(name = "Location (Dark)")
-@Composable
-private fun LocationDarkPreview() {
-    CanopyTheme(darkTheme = true) { CanopyIconPreview(CanopyIcons.Location) }
+    CanopyTheme { CanopyIconPreview(CanopyIcons.Location) }
 }

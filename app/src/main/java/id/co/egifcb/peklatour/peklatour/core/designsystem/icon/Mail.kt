@@ -24,14 +24,8 @@ val CanopyIcons.Mail: ImageVector
 
 private var _mail: ImageVector? = null
 
-@Preview(name = "Mail (Light)")
+@Preview(name = "Mail")
 @Composable
 private fun MailLightPreview() {
-    CanopyTheme(darkTheme = false) { CanopyIconPreview(CanopyIcons.Mail) }
-}
-
-@Preview(name = "Mail (Dark)")
-@Composable
-private fun MailDarkPreview() {
-    CanopyTheme(darkTheme = true) { CanopyIconPreview(CanopyIcons.Mail) }
+    CanopyTheme { CanopyIconPreview(CanopyIcons.Mail) }
 }

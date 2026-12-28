@@ -1,47 +1,74 @@
 package id.co.egifcb.peklatour.peklatour.data.repository.tour.model
 
-import id.co.egifcb.peklatour.peklatour.data.source.remote.tour.response.DestinationFavoriteResponse
-import id.co.egifcb.peklatour.peklatour.data.source.remote.tour.response.PromoTourResponse
-import id.co.egifcb.peklatour.peklatour.data.source.remote.tour.response.TourTypeResponse
+import id.co.egifcb.peklatour.peklatour.data.source.remote.tour.response.HomeDataResponse
 
-fun Triple<List<PromoTourResponse>, List<TourTypeResponse>, List<DestinationFavoriteResponse>>.mapping(): Home {
-    val tourType: MutableList<TourType> = mutableListOf()
-    val destinationFavorite: MutableList<DestinationFavorite> = mutableListOf()
-    val promo: MutableList<Promo> = mutableListOf()
-
-    this.first.forEach {
-        promo.add(
-            Promo(
-                image = it.image,
-                no = it.no
-            )
+fun HomeDataResponse?.mapping(): Home {
+    if (this == null) {
+        return Home(
+            banners = emptyList(),
+            categories = emptyList(),
+            popularDestinations = emptyList(),
         )
     }
 
-    this.second.forEach {
-        tourType.add(
-            TourType(
-                image = it.image,
-                typeOfTravel = it.typeOfTravel,
-                no = it.no
-            )
+    val categories = kategori.orEmpty().mapIndexedNotNull { index, item ->
+        val name = item.nama?.trim().orEmpty()
+        if (name.isEmpty()) return@mapIndexedNotNull null
+        HomeCategory(
+            id = item.id?.takeIf { it.isNotBlank() } ?: "category-$index",
+            name = name,
+            templateType = item.templateType.orEmpty(),
+            imageUrl = item.ikonGambar.toValidImageUrlOrNull(),
         )
     }
 
-    this.third.forEach {
-        destinationFavorite.add(
-            DestinationFavorite(
-                image = it.image,
-                placeName = it.placeName,
-                lengthOfJourney = it.lengthOfJourney,
-                no = it.no
-            )
+    val categoryNameById = categories.associate { it.id to it.name }
+
+    val banners = banners.orEmpty().mapIndexedNotNull { index, item ->
+        val title = item.judul?.trim().orEmpty()
+        if (title.isEmpty()) return@mapIndexedNotNull null
+        HomeBanner(
+            id = item.id?.takeIf { it.isNotBlank() } ?: "banner-$index",
+            badge = item.badge?.trim().orEmpty(),
+            title = title,
+            subtitle = item.subjudul?.trim().orEmpty(),
+            imageUrl = item.gambarUrl.toValidImageUrlOrNull(),
+            destinationId = item.destinasiId?.takeIf { it.isNotBlank() } ?: item.id.orEmpty(),
+        )
+    }
+
+    val popularDestinations = populer.orEmpty().mapIndexedNotNull { index, item ->
+        val name = item.nama?.trim().orEmpty()
+        if (name.isEmpty()) return@mapIndexedNotNull null
+        val categoryId = item.kategoriId.orEmpty()
+        HomePopularDestination(
+            id = item.id?.takeIf { it.isNotBlank() } ?: "popular-$index",
+            categoryId = categoryId,
+            categoryName = categoryNameById[categoryId].orEmpty().ifBlank {
+                categoryId.replace('-', ' ').replaceFirstChar { it.uppercase() }
+            },
+            templateType = item.templateType.orEmpty(),
+            name = name,
+            regencyCity = item.kabupatenKota?.trim().orEmpty(),
+            shortEstimate = item.estimasiSingkat?.trim().orEmpty(),
+            imageUrl = item.gambarUrl.toValidImageUrlOrNull(),
         )
     }
 
     return Home(
-        tourType = tourType,
-        destinationFavorite = destinationFavorite,
-        promo = promo
+        banners = banners,
+        categories = categories,
+        popularDestinations = popularDestinations,
     )
+}
+
+private fun String?.toValidImageUrlOrNull(): String? {
+    val trimmed = this?.trim().orEmpty()
+    if (trimmed.isEmpty()) return null
+    if (!trimmed.startsWith("http://", ignoreCase = true) &&
+        !trimmed.startsWith("https://", ignoreCase = true)
+    ) {
+        return null
+    }
+    return trimmed
 }

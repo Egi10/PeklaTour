@@ -20,14 +20,8 @@ val CanopyIcons.Refresh: ImageVector
 
 private var _refresh: ImageVector? = null
 
-@Preview(name = "Refresh (Light)")
+@Preview(name = "Refresh")
 @Composable
 private fun RefreshLightPreview() {
-    CanopyTheme(darkTheme = false) { CanopyIconPreview(CanopyIcons.Refresh) }
-}
-
-@Preview(name = "Refresh (Dark)")
-@Composable
-private fun RefreshDarkPreview() {
-    CanopyTheme(darkTheme = true) { CanopyIconPreview(CanopyIcons.Refresh) }
+    CanopyTheme { CanopyIconPreview(CanopyIcons.Refresh) }
 }

@@ -7,5 +7,6 @@ enum class ActionMode(val value: String) {
     TOUR_TYPE("jenistour"),
     DESTINATION_FAVORITE("destinasifavorite"),
     PROMO_TOUR("promotour"),
+    HOME("home"),
     TOUR_LIST("daftartour")
 }

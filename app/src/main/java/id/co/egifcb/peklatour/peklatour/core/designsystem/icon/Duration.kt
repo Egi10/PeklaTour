@@ -17,14 +17,8 @@ val CanopyIcons.Duration: ImageVector
 
 private var _duration: ImageVector? = null
 
-@Preview(name = "Duration (Light)")
+@Preview(name = "Duration")
 @Composable
 private fun DurationLightPreview() {
-    CanopyTheme(darkTheme = false) { CanopyIconPreview(CanopyIcons.Duration) }
-}
-
-@Preview(name = "Duration (Dark)")
-@Composable
-private fun DurationDarkPreview() {
-    CanopyTheme(darkTheme = true) { CanopyIconPreview(CanopyIcons.Duration) }
+    CanopyTheme { CanopyIconPreview(CanopyIcons.Duration) }
 }

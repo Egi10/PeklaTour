@@ -6,6 +6,10 @@ import id.co.egifcb.peklatour.peklatour.data.source.remote.tour.routes.TourServi
 class TourRemoteDataSourceImpl(
     private val tourService: TourService
 ) : TourRemoteDataSource {
+    override suspend fun getHome(): HomeResponse {
+        return tourService.getHome()
+    }
+
     override suspend fun getOrder(idUser: Int): List<OrderResponse> {
         return tourService.getOrder().data.filter {
             it.idBuyer == idUser

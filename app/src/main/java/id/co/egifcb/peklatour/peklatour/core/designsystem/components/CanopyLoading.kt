@@ -122,21 +122,10 @@ fun CanopyLoadingScreen(
     }
 }
 
-@Preview(name = "CanopyLoading (Light)")
+@Preview(name = "CanopyLoading")
 @Composable
 private fun CanopyLoadingLightPreview() {
-    CanopyTheme(darkTheme = false) {
-        CanopyLoadingInline(
-            label = "Memuat paket tour...",
-            modifier = Modifier.background(CanopyTheme.colors.background),
-        )
-    }
-}
-
-@Preview(name = "CanopyLoading (Dark)")
-@Composable
-private fun CanopyLoadingDarkPreview() {
-    CanopyTheme(darkTheme = true) {
+    CanopyTheme {
         CanopyLoadingInline(
             label = "Memuat paket tour...",
             modifier = Modifier.background(CanopyTheme.colors.background),

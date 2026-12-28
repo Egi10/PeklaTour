@@ -22,14 +22,8 @@ val CanopyIcons.StarFilled: ImageVector
 
 private var _starFilled: ImageVector? = null
 
-@Preview(name = "Star Filled (Light)")
+@Preview(name = "Star Filled")
 @Composable
 private fun StarFilledLightPreview() {
-    CanopyTheme(darkTheme = false) { CanopyIconPreview(CanopyIcons.StarFilled) }
-}
-
-@Preview(name = "Star Filled (Dark)")
-@Composable
-private fun StarFilledDarkPreview() {
-    CanopyTheme(darkTheme = true) { CanopyIconPreview(CanopyIcons.StarFilled) }
+    CanopyTheme { CanopyIconPreview(CanopyIcons.StarFilled) }
 }

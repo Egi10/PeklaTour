@@ -22,14 +22,8 @@ val CanopyIcons.Group: ImageVector
 
 private var _group: ImageVector? = null
 
-@Preview(name = "Group (Light)")
+@Preview(name = "Group")
 @Composable
 private fun GroupLightPreview() {
-    CanopyTheme(darkTheme = false) { CanopyIconPreview(CanopyIcons.Group) }
-}
-
-@Preview(name = "Group (Dark)")
-@Composable
-private fun GroupDarkPreview() {
-    CanopyTheme(darkTheme = true) { CanopyIconPreview(CanopyIcons.Group) }
+    CanopyTheme { CanopyIconPreview(CanopyIcons.Group) }
 }

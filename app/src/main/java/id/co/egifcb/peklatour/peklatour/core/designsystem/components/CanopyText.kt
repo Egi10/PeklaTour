@@ -115,14 +115,8 @@ private fun CanopyTextPreviewContent() {
     }
 }
 
-@Preview(name = "CanopyText (Light)")
+@Preview(name = "CanopyText")
 @Composable
 private fun CanopyTextLightPreview() {
-    CanopyTheme(darkTheme = false) { CanopyTextPreviewContent() }
-}
-
-@Preview(name = "CanopyText (Dark)")
-@Composable
-private fun CanopyTextDarkPreview() {
-    CanopyTheme(darkTheme = true) { CanopyTextPreviewContent() }
+    CanopyTheme { CanopyTextPreviewContent() }
 }

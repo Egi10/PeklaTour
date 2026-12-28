@@ -2,12 +2,31 @@ package id.co.egifcb.peklatour.peklatour
 
 import android.content.Context
 import android.net.Uri
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.material.BottomNavigation
-import androidx.compose.material.BottomNavigationItem
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.draw.clip
+import id.co.egifcb.peklatour.peklatour.core.designsystem.components.CanopyBottomBar
+import id.co.egifcb.peklatour.peklatour.core.designsystem.components.CanopyBottomNavItem
+import id.co.egifcb.peklatour.peklatour.core.designsystem.components.CanopyHorizontalDivider
+import id.co.egifcb.peklatour.peklatour.core.designsystem.components.CanopyText
+import id.co.egifcb.peklatour.peklatour.core.designsystem.icon.CanopyIcons
+import id.co.egifcb.peklatour.peklatour.core.designsystem.icon.Home
+import id.co.egifcb.peklatour.peklatour.core.designsystem.icon.HomeFilled
+import id.co.egifcb.peklatour.peklatour.core.designsystem.icon.Order
+import id.co.egifcb.peklatour.peklatour.core.designsystem.icon.OrderFilled
+import id.co.egifcb.peklatour.peklatour.core.designsystem.icon.Profile
+import id.co.egifcb.peklatour.peklatour.core.designsystem.icon.ProfileFilled
 import androidx.compose.material.Icon
 import androidx.compose.material.IconButton
 import androidx.compose.material.Scaffold
@@ -36,7 +55,6 @@ import androidx.navigation.navArgument
 import com.google.gson.Gson
 import id.co.egifcb.peklatour.peklatour.data.repository.tour.model.Order
 import id.co.egifcb.peklatour.peklatour.data.repository.tour.model.TourList
-import id.co.egifcb.peklatour.peklatour.navigation.NavigationItem
 import id.co.egifcb.peklatour.peklatour.navigation.Screen
 import id.co.egifcb.peklatour.peklatour.ui.auth.login.LoginRoute
 import id.co.egifcb.peklatour.peklatour.ui.auth.register.RegisterRoute
@@ -63,7 +81,9 @@ fun PeklaTourApp(
         contentColor = CanopyTheme.colors.onBackground,
         contentWindowInsets = WindowInsets(0, 0, 0, 0),
         topBar = {
-            if (routeBottomBar.contains(currentRoute)) {
+            if (currentRoute == Screen.Home.route) {
+                HomeTopBar()
+            } else if (routeBottomBar.contains(currentRoute)) {
                 TopBar(
                     navHostController = navHostController
                 )
@@ -113,9 +133,9 @@ fun PeklaTourApp(
                     route = Screen.Home.route
                 ) {
                     HomeRoute(
-                        onTourTypeClick = { tour ->
+                        onCategoryClick = { category ->
                             navHostController.navigate(
-                                "listTour/${tour.typeOfTravel}"
+                                "listTour/${category.name}"
                             )
                         }
                     )
@@ -289,6 +309,66 @@ private fun titleTopAppBar(context: Context, route: String) = when (route) {
 }
 
 @Composable
+private fun HomeTopBar(
+    modifier: Modifier = Modifier,
+) {
+    Column(
+        modifier = modifier
+            .fillMaxWidth()
+            .background(CanopyTheme.colors.background),
+    ) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(
+                    horizontal = CanopyTheme.spacing.pageMargin,
+                    vertical = CanopyTheme.spacing.gutterMd,
+                ),
+            horizontalArrangement = Arrangement.spacedBy(CanopyTheme.spacing.gutterMd),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Box(
+                modifier = Modifier
+                    .size(44.dp)
+                    .clip(CanopyTheme.shapes.md)
+                    .background(CanopyTheme.colors.surfaceContainerLowest)
+                    .border(
+                        border = BorderStroke(
+                            width = CanopyTheme.elevation.borderWidth,
+                            color = CanopyTheme.colors.outlineVariant.copy(alpha = 0.7f),
+                        ),
+                        shape = CanopyTheme.shapes.md,
+                    )
+                    .padding(4.dp),
+                contentAlignment = Alignment.Center,
+            ) {
+                Image(
+                    painter = painterResource(id = R.drawable.ic_icon),
+                    contentDescription = stringResource(id = R.string.app_name),
+                    modifier = Modifier.size(36.dp),
+                )
+            }
+
+            Column {
+                CanopyText(
+                    text = stringResource(id = R.string.app_name).uppercase(),
+                    style = CanopyTheme.typography.titleLg,
+                    color = CanopyTheme.colors.primary,
+                    maxLines = 1,
+                )
+                CanopyText(
+                    text = stringResource(id = R.string.splash_subtitle),
+                    style = CanopyTheme.typography.bodyMd,
+                    color = CanopyTheme.colors.onSurfaceVariant,
+                    maxLines = 1,
+                )
+            }
+        }
+        CanopyHorizontalDivider()
+    }
+}
+
+@Composable
 fun TopBar(
     navHostController: NavHostController,
     modifier: Modifier = Modifier
@@ -354,68 +434,44 @@ fun TopBarContent(
 @Composable
 private fun BottomBar(
     navHostController: NavHostController,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
 ) {
-    BottomNavigation(
-        modifier = modifier
-    ) {
-        val navigationItems = listOf(
-            NavigationItem(
-                title = stringResource(id = R.string.awal),
-                icon = painterResource(id = R.drawable.ic_home),
-                screen = Screen.Home
-            ),
-            NavigationItem(
-                title = stringResource(id = R.string.pesanan),
-                icon = painterResource(id = R.drawable.ic_checklist),
-                screen = Screen.Order
-            ),
-            NavigationItem(
-                title = stringResource(id = R.string.akun_saya),
-                icon = painterResource(id = R.drawable.ic_account),
-                screen = Screen.Profile
-            )
-        )
+    val currentRoute = currentRoute(navHostController).orEmpty()
+    val navigationItems = listOf(
+        CanopyBottomNavItem(
+            id = Screen.Home.route,
+            label = stringResource(id = R.string.awal),
+            icon = CanopyIcons.Home,
+            selectedIcon = CanopyIcons.HomeFilled,
+        ),
+        CanopyBottomNavItem(
+            id = Screen.Order.route,
+            label = stringResource(id = R.string.pesanan),
+            icon = CanopyIcons.Order,
+            selectedIcon = CanopyIcons.OrderFilled,
+        ),
+        CanopyBottomNavItem(
+            id = Screen.Profile.route,
+            label = stringResource(id = R.string.akun_saya),
+            icon = CanopyIcons.Profile,
+            selectedIcon = CanopyIcons.ProfileFilled,
+        ),
+    )
 
-        BottomNavigation(
-            backgroundColor = Color.White
-        ) {
-            val currentRoute = currentRoute(navHostController)
-
-            navigationItems.map { item ->
-                BottomNavigationItem(
-                    icon = {
-                        Icon(
-                            painter = item.icon,
-                            contentDescription = item.title,
-                            modifier = Modifier
-                                .size(24.dp)
-                        )
-                    },
-                    label = {
-                        Text(
-                            text = item.title,
-                            style = CanopyTheme.typography.bodyMd,
-                            fontSize = 11.sp
-                        )
-                    },
-                    selected = currentRoute == item.screen.route,
-                    onClick = {
-                        // Back First
-                        navHostController.navigate(item.screen.route) {
-                            popUpTo(navHostController.graph[Screen.Home.route].id) {
-                                saveState = false
-                            }
-                            restoreState = true
-                            launchSingleTop = true
-                        }
-                    },
-                    selectedContentColor = CanopyTheme.colors.primary,
-                    unselectedContentColor = CanopyTheme.colors.onSurfaceVariant
-                )
+    CanopyBottomBar(
+        items = navigationItems,
+        selectedId = currentRoute,
+        onItemSelected = { item ->
+            navHostController.navigate(item.id) {
+                popUpTo(navHostController.graph[Screen.Home.route].id) {
+                    saveState = false
+                }
+                restoreState = true
+                launchSingleTop = true
             }
-        }
-    }
+        },
+        modifier = modifier,
+    )
 }
 
 @Composable

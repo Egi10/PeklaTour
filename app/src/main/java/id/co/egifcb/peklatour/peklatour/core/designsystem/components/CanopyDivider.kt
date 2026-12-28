@@ -69,14 +69,8 @@ private fun CanopyDividerPreviewContent() {
     }
 }
 
-@Preview(name = "CanopyDivider (Light)")
+@Preview(name = "CanopyDivider")
 @Composable
 private fun CanopyDividerLightPreview() {
-    CanopyTheme(darkTheme = false) { CanopyDividerPreviewContent() }
-}
-
-@Preview(name = "CanopyDivider (Dark)")
-@Composable
-private fun CanopyDividerDarkPreview() {
-    CanopyTheme(darkTheme = true) { CanopyDividerPreviewContent() }
+    CanopyTheme { CanopyDividerPreviewContent() }
 }

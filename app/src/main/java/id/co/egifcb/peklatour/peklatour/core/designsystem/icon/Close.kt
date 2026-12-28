@@ -15,14 +15,8 @@ val CanopyIcons.Close: ImageVector
 
 private var _close: ImageVector? = null
 
-@Preview(name = "Close (Light)")
+@Preview(name = "Close")
 @Composable
 private fun CloseLightPreview() {
-    CanopyTheme(darkTheme = false) { CanopyIconPreview(CanopyIcons.Close) }
-}
-
-@Preview(name = "Close (Dark)")
-@Composable
-private fun CloseDarkPreview() {
-    CanopyTheme(darkTheme = true) { CanopyIconPreview(CanopyIcons.Close) }
+    CanopyTheme { CanopyIconPreview(CanopyIcons.Close) }
 }

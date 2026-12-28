@@ -27,14 +27,8 @@ val CanopyIcons.Calendar: ImageVector
 
 private var _calendar: ImageVector? = null
 
-@Preview(name = "Calendar (Light)")
+@Preview(name = "Calendar")
 @Composable
 private fun CalendarLightPreview() {
-    CanopyTheme(darkTheme = false) { CanopyIconPreview(CanopyIcons.Calendar) }
-}
-
-@Preview(name = "Calendar (Dark)")
-@Composable
-private fun CalendarDarkPreview() {
-    CanopyTheme(darkTheme = true) { CanopyIconPreview(CanopyIcons.Calendar) }
+    CanopyTheme { CanopyIconPreview(CanopyIcons.Calendar) }
 }

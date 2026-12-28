@@ -97,25 +97,10 @@ fun CanopyTopBar(
     }
 }
 
-@Preview(name = "CanopyTopBar (Light)")
+@Preview(name = "CanopyTopBar")
 @Composable
 private fun CanopyTopBarLightPreview() {
-    CanopyTheme(darkTheme = false) {
-        CanopyTopBar(
-            title = "Detail Tour",
-            subtitle = "Pulau Sirandah",
-            onNavigateBack = {},
-            actions = {
-                CanopyIconButton(icon = CanopyIcons.Search, contentDescription = "Cari", onClick = {})
-            },
-        )
-    }
-}
-
-@Preview(name = "CanopyTopBar (Dark)")
-@Composable
-private fun CanopyTopBarDarkPreview() {
-    CanopyTheme(darkTheme = true) {
+    CanopyTheme {
         CanopyTopBar(
             title = "Detail Tour",
             subtitle = "Pulau Sirandah",

@@ -158,14 +158,8 @@ private fun CanopySurfacePreviewContent() {
     }
 }
 
-@Preview(name = "CanopySurface (Light)")
+@Preview(name = "CanopySurface")
 @Composable
 private fun CanopySurfaceLightPreview() {
-    CanopyTheme(darkTheme = false) { CanopySurfacePreviewContent() }
-}
-
-@Preview(name = "CanopySurface (Dark)")
-@Composable
-private fun CanopySurfaceDarkPreview() {
-    CanopyTheme(darkTheme = true) { CanopySurfacePreviewContent() }
+    CanopyTheme { CanopySurfacePreviewContent() }
 }

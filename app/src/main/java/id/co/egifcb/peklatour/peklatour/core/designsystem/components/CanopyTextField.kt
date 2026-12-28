@@ -355,14 +355,8 @@ private fun CanopyTextFieldPreviewContent() {
     }
 }
 
-@Preview(name = "CanopyTextField (Light)")
+@Preview(name = "CanopyTextField")
 @Composable
 private fun CanopyTextFieldLightPreview() {
-    CanopyTheme(darkTheme = false) { CanopyTextFieldPreviewContent() }
-}
-
-@Preview(name = "CanopyTextField (Dark)")
-@Composable
-private fun CanopyTextFieldDarkPreview() {
-    CanopyTheme(darkTheme = true) { CanopyTextFieldPreviewContent() }
+    CanopyTheme { CanopyTextFieldPreviewContent() }
 }
