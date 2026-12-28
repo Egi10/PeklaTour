@@ -1,5 +1,6 @@
 package id.co.egifcb.peklatour.peklatour.data.repository.tour.model
 
+import id.co.egifcb.peklatour.peklatour.data.source.remote.tour.response.DestinationDetailDataResponse
 import id.co.egifcb.peklatour.peklatour.data.source.remote.tour.response.DestinationListResponse
 import id.co.egifcb.peklatour.peklatour.data.source.remote.tour.response.HomeDataResponse
 
@@ -98,6 +99,71 @@ fun DestinationListResponse?.mapping(): DestinationList {
     return DestinationList(
         total = this?.total ?: mappedItems.size,
         items = mappedItems,
+    )
+}
+
+fun DestinationDetailDataResponse?.mapping(): DestinationDetail? {
+    if (this == null) return null
+    val name = nama?.trim().orEmpty()
+    if (name.isEmpty()) return null
+
+    val leftInfo = infoKotak?.kiri?.let { item ->
+        val label = item.label?.trim().orEmpty()
+        val value = item.nilai?.trim().orEmpty()
+        if (label.isEmpty() && value.isEmpty()) null
+        else DetailInfoItem(label = label, value = value, icon = item.ikon?.trim().orEmpty().ifBlank { null })
+    }
+
+    val rightInfo = infoKotak?.kanan?.let { item ->
+        val label = item.label?.trim().orEmpty()
+        val value = item.nilai?.trim().orEmpty()
+        if (label.isEmpty() && value.isEmpty()) null
+        else DetailInfoItem(label = label, value = value, icon = item.ikon?.trim().orEmpty().ifBlank { null })
+    }
+
+    val description = deskripsi?.let { section ->
+        val title = section.judul?.trim().orEmpty()
+        val content = section.isi?.trim().orEmpty()
+        if (content.isEmpty()) null
+        else DetailTextSection(title = title, content = content)
+    }
+
+    val highlight = sorotan?.let { item ->
+        val title = item.judul?.trim().orEmpty()
+        val value = item.nilai?.trim().orEmpty()
+        if (value.isEmpty()) null
+        else DetailHighlight(title = title, value = value, icon = item.ikon?.trim().orEmpty().ifBlank { null })
+    }
+
+    val locationOrRoute = lokasiAtauRute?.let { item ->
+        val title = item.judul?.trim().orEmpty()
+        val content = item.isi?.trim().orEmpty()
+        if (content.isEmpty()) null
+        else DetailLocationRoute(title = title, content = content, icon = item.ikon?.trim().orEmpty().ifBlank { null })
+    }
+
+    val pointSections = daftarPoin.orEmpty().mapNotNull { section ->
+        val title = section.judul?.trim().orEmpty()
+        val items = section.items.orEmpty().map { it.trim() }.filter { it.isNotEmpty() }
+        if (items.isEmpty()) null
+        else DetailPointSection(title = title, icon = section.ikon?.trim().orEmpty().ifBlank { null }, items = items)
+    }
+
+    return DestinationDetail(
+        id = id?.trim().orEmpty(),
+        categoryId = kategoriId?.trim().orEmpty(),
+        categoryLabel = kategoriLabel?.trim().orEmpty(),
+        templateType = templateType?.trim().orEmpty(),
+        name = name,
+        shortLocation = lokasiSingkat?.trim().orEmpty(),
+        regencyCity = kabupatenKota?.trim().orEmpty(),
+        imageUrl = gambarUrl.toValidImageUrlOrNull(),
+        leftInfo = leftInfo,
+        rightInfo = rightInfo,
+        description = description,
+        highlight = highlight,
+        locationOrRoute = locationOrRoute,
+        pointSections = pointSections,
     )
 }
 

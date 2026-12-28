@@ -20,7 +20,12 @@ sealed class Screen(val route: String) {
             "listTour/${Uri.encode(categoryId)}?label=${Uri.encode(categoryLabel)}"
     }
 
-    object DetailsListTour : Screen("detailListTour/{data}")
+    object DetailsListTour : Screen("detailListTour/{destinationId}") {
+        const val ARG_DESTINATION_ID = "destinationId"
+
+        fun createRoute(destinationId: String): String =
+            "detailListTour/${Uri.encode(destinationId)}"
+    }
 
     object DeveloperProfile : Screen("developer")
 }

@@ -18,6 +18,12 @@ interface TourService {
     ): DestinationListResponse
 
     @GET("exec")
+    suspend fun getDestinationDetail(
+        @Query("id") destinationId: String,
+        @Query("action") action: String = ActionMode.DETAIL.value
+    ): DestinationDetailResponse
+
+    @GET("exec")
     suspend fun getOrder(
         @Query("action") action: String = ActionMode.ORDER.value
     ): BaseResponse<OrderResponse>

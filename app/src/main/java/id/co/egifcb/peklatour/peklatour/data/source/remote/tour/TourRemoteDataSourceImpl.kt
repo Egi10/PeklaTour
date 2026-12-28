@@ -14,6 +14,10 @@ class TourRemoteDataSourceImpl(
         return tourService.getDestinationsByCategory(categoryId = categoryId)
     }
 
+    override suspend fun getDestinationDetail(destinationId: String): DestinationDetailResponse {
+        return tourService.getDestinationDetail(destinationId = destinationId)
+    }
+
     override suspend fun getOrder(idUser: Int): List<OrderResponse> {
         return tourService.getOrder().data.filter {
             it.idBuyer == idUser

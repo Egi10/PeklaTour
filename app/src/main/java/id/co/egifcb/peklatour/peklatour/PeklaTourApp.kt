@@ -28,7 +28,6 @@ import id.co.egifcb.peklatour.peklatour.core.designsystem.icon.Profile
 import id.co.egifcb.peklatour.peklatour.core.designsystem.icon.ProfileFilled
 import id.co.egifcb.peklatour.peklatour.core.designsystem.theme.CanopyTheme
 import id.co.egifcb.peklatour.peklatour.data.repository.tour.model.Order
-import id.co.egifcb.peklatour.peklatour.data.repository.tour.model.TourList
 import id.co.egifcb.peklatour.peklatour.navigation.Screen
 import id.co.egifcb.peklatour.peklatour.ui.auth.login.LoginRoute
 import id.co.egifcb.peklatour.peklatour.ui.auth.register.RegisterRoute
@@ -92,7 +91,21 @@ fun PeklaTourApp(
                                     categoryLabel = category.name,
                                 )
                             )
-                        }
+                        },
+                        onBannerClick = { banner ->
+                            if (banner.destinationId.isNotBlank()) {
+                                navHostController.navigate(
+                                    Screen.DetailsListTour.createRoute(destinationId = banner.destinationId)
+                                )
+                            }
+                        },
+                        onPopularClick = { destination ->
+                            if (destination.id.isNotBlank()) {
+                                navHostController.navigate(
+                                    Screen.DetailsListTour.createRoute(destinationId = destination.id)
+                                )
+                            }
+                        },
                     )
                 }
 
@@ -220,7 +233,13 @@ fun PeklaTourApp(
                         onNavigateBack = {
                             navHostController.navigateUp()
                         },
-                        onItemClick = {},
+                        onItemClick = { destination ->
+                            if (destination.id.isNotBlank()) {
+                                navHostController.navigate(
+                                    Screen.DetailsListTour.createRoute(destinationId = destination.id)
+                                )
+                            }
+                        },
                     )
                 }
 
@@ -228,16 +247,19 @@ fun PeklaTourApp(
                 composable(
                     route = Screen.DetailsListTour.route,
                     arguments = listOf(
-                        navArgument("data") {
+                        navArgument(Screen.DetailsListTour.ARG_DESTINATION_ID) {
                             type = NavType.StringType
+                            defaultValue = ""
                         }
                     )
                 ) { backStack ->
-                    val value = backStack.arguments?.getString("data")
-                    val tourList = Gson().fromJson(value, TourList::class.java)
+                    val destinationId = backStack.arguments?.getString(Screen.DetailsListTour.ARG_DESTINATION_ID).orEmpty()
 
                     DetailsRoute(
-                        tourList = tourList
+                        destinationId = destinationId,
+                        onNavigateBack = {
+                            navHostController.navigateUp()
+                        },
                     )
                 }
 

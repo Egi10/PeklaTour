@@ -9,5 +9,6 @@ enum class ActionMode(val value: String) {
     PROMO_TOUR("promotour"),
     HOME("home"),
     LIST("list"),
+    DETAIL("detail"),
     TOUR_LIST("daftartour")
 }

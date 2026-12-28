@@ -1,5 +1,6 @@
 package id.co.egifcb.peklatour.peklatour.data.repository.tour
 
+import id.co.egifcb.peklatour.peklatour.data.repository.tour.model.DestinationDetail
 import id.co.egifcb.peklatour.peklatour.data.repository.tour.model.DestinationList
 import id.co.egifcb.peklatour.peklatour.data.repository.tour.model.Home
 import id.co.egifcb.peklatour.peklatour.data.repository.tour.model.Order
@@ -57,6 +58,18 @@ class TourRepositoryImpl(
                 error("Gagal memuat daftar wisata")
             }
             emit(response)
+        }.map {
+            it.mapping()
+        }.asResult().flowOn(dispatcher)
+    }
+
+    override fun getDestinationDetail(destinationId: String): Flow<PeklaTourResult<DestinationDetail?>> {
+        return flow {
+            val response = tourRemoteDataSource.getDestinationDetail(destinationId = destinationId)
+            if (response.status != null && !response.status.equals("success", ignoreCase = true)) {
+                error("Gagal memuat detail wisata")
+            }
+            emit(response.data)
         }.map {
             it.mapping()
         }.asResult().flowOn(dispatcher)

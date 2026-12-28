@@ -86,4 +86,18 @@
     <string name="list_empty_description">Belum ada destinasi wisata untuk kategori %1$s saat ini.</string>
     <string name="list_error_title">Gagal Memuat Data</string>
     <string name="list_error_message">Terjadi gangguan jaringan saat mengambil daftar wisata. Silakan coba lagi.</string>
+    <string name="detail_title_default">Detail Wisata</string>
+    <string name="detail_title_mountain">Detail Pendakian</string>
+    <string name="detail_title_culinary">Detail Kuliner</string>
+    <string name="detail_title_culture">Detail Budaya</string>
+    <string name="detail_title_religion">Detail Religi</string>
+    <string name="detail_title_village">Desa Wisata</string>
+    <string name="detail_save_favorite">Simpan ke Favorit</string>
+    <string name="detail_favorite_coming_soon">Fitur favorit segera hadir</string>
+    <string name="detail_share">Bagikan</string>
+    <string name="detail_disclaimer">Informasi bersifat referensi contoh dan dapat berubah sewaktu-waktu.</string>
+    <string name="detail_empty_title">Data Tidak Ditemukan</string>
+    <string name="detail_empty_description">Informasi destinasi wisata yang Anda cari belum tersedia saat ini.</string>
+    <string name="detail_error_title">Gagal Memuat Detail</string>
+    <string name="detail_error_message">Terjadi gangguan jaringan saat mengambil detail wisata. Silakan coba lagi.</string>
 </resources>
